@@ -1,0 +1,38 @@
+{
+  "executionPlatform": "Camunda Cloud",
+  "executionPlatformVersion": "8.10.0",
+  "exporter": {
+    "name": "Camunda Modeler",
+    "version": "5.40.0"
+  },
+  "schemaVersion": 18,
+  "id": "welcome-checklist",
+  "type": "default",
+  "components": [
+    {
+      "type": "text",
+      "id": "Field_summary",
+      "text": "### {{displayName}} starts today"
+    },
+    {
+      "type": "checklist",
+      "id": "Field_done",
+      "key": "done",
+      "label": "Done",
+      "values": [
+        {
+          "label": "Workplace and equipment ready",
+          "value": "workplace"
+        },
+        {
+          "label": "Buddy assigned",
+          "value": "buddy"
+        },
+        {
+          "label": "First-week plan shared",
+          "value": "plan"
+        }
+      ]
+    }
+  ]
+}

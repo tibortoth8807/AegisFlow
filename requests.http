@@ -1,0 +1,62 @@
+### Aegis Flow API walkthrough (VS Code REST Client / JetBrains HTTP client). Start: docker compose up --build
+### People: E10033 Ferenc (employee) · E10010 Anna (his manager) · E10004 Gergő (owns the CRM) · E10006 Mia (security officer)
+###         E10007 Márton (IT admin, owns the VPN) · E10002 Sándor (HR)
+@api = http://localhost:5090
+
+### 1. Ferenc asks for a role
+POST {{api}}/api/requests
+X-Aegis-User: E10033
+Content-Type: application/json
+
+{ "appCode": "CRM", "role": "Sales user", "justification": "Taking over two key accounts from January" }
+
+### 2. ...where is it? (status from Camunda: the element it waits at)
+GET {{api}}/api/requests
+X-Aegis-User: E10033
+
+### 3. Anna's tasklist
+GET {{api}}/api/tasks
+X-Aegis-User: E10010
+
+### 4. Anna approves (use the key from step 3)
+POST {{api}}/api/tasks/2251799813685XXX/complete
+X-Aegis-User: E10010
+Content-Type: application/json
+
+{ "values": { "decision": "approve" } }
+
+### 5. Gergő, the CRM owner – then watch the workers in Grafana and the mail in Mailpit
+GET {{api}}/api/tasks
+X-Aegis-User: E10004
+
+### 6. Four-eyes: Ferenc cannot decide his own request (403 problem details)
+POST {{api}}/api/tasks/2251799813685XXX/complete
+X-Aegis-User: E10033
+Content-Type: application/json
+
+{ "values": { "decision": "approve" } }
+
+### 7. A request the rules refuse (no finance training) – ends as "not granted" with the reason
+POST {{api}}/api/requests
+X-Aegis-User: E10033
+Content-Type: application/json
+
+{ "appCode": "ERP", "role": "Reporting", "justification": "Monthly revenue reconciliation report" }
+
+### 8. HR registers a joiner: onboarding with one access request per default role
+POST {{api}}/api/joiners
+X-Aegis-User: E10002
+Content-Type: application/json
+
+{ "name": "Lili Varga", "team": "Sales Analytics", "type": "internal", "startDate": "2027-01-04" }
+
+### 9. Incidents (IT admin) and retry after the cause is fixed
+GET {{api}}/api/incidents
+X-Aegis-User: E10007
+
+### 10. End granted access early (owner, manager, admin or the person)
+POST {{api}}/api/requests/R-XXXXXX/revoke
+X-Aegis-User: E10004
+Content-Type: application/json
+
+{ "reason": "moved to another team" }

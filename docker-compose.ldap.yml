@@ -1,0 +1,21 @@
+# Adds an OpenLDAP server with the groups of the applications, and switches the workers to it.
+#   docker compose -f docker-compose.yml -f docker-compose.ldap.yml up --build
+services:
+  ldap:
+    image: osixia/openldap:1.5.0
+    environment:
+      LDAP_ORGANISATION: Aegis
+      LDAP_DOMAIN: aegis.example
+      LDAP_ADMIN_PASSWORD: aegis
+    command: ["--copy-service"]
+    volumes: ["./ops/ldap/bootstrap.ldif:/container/service/slapd/assets/config/bootstrap/ldif/custom/50-aegis.ldif:ro"]
+    ports: ["389:389"]
+
+  workers:
+    environment:
+      Ldap__Mode: Ldap
+      Ldap__Server: ldap:389
+      Ldap__BindDn: cn=admin,dc=aegis,dc=example
+      Ldap__BindPassword: aegis
+    depends_on:
+      ldap: { condition: service_started }

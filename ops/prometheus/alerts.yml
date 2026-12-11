@@ -1,0 +1,41 @@
+groups:
+  - name: aegis-flow
+    rules:
+      - alert: AegisFlowIncidentOpen
+        expr: aegisflow_camunda_incidents_active > 0
+        for: 5m
+        labels: { severity: warning }
+        annotations:
+          summary: "{{ $value }} process incident(s) open for more than 5 minutes"
+          description: "A job ran out of retries or a BPMN error was not caught. Look in Operate, fix the cause, retry the incident."
+
+      - alert: AegisFlowJobsFailing
+        expr: sum by (job_type) (rate(aegisflow_jobs_handled_total{outcome="failed"}[5m])) > 0.05
+        for: 10m
+        labels: { severity: warning }
+        annotations:
+          summary: "Jobs of type {{ $labels.job_type }} keep failing"
+          description: "Retries are running; an incident follows when they are used up. Usually a dependency (LDAP, SMTP, an application API) is down."
+
+      - alert: AegisFlowWorkerStopped
+        expr: time() - max by (job_type) (aegisflow_job_last_poll_timestamp_seconds) > 120
+        for: 2m
+        labels: { severity: critical }
+        annotations:
+          summary: "No worker has polled for {{ $labels.job_type }} jobs for 2 minutes"
+          description: "Processes waiting at this task do not move. Check the worker deployment."
+
+      - alert: AegisFlowApprovalsWaiting
+        expr: aegisflow_camunda_oldest_open_task_age_seconds > 5 * 86400
+        for: 1h
+        labels: { severity: info }
+        annotations:
+          summary: "A task has been waiting for more than 5 days"
+          description: "Requests expire after 7 days without a decision. Remind the approvers."
+
+      - alert: CamundaDown
+        expr: up{job="camunda"} == 0
+        for: 1m
+        labels: { severity: critical }
+        annotations:
+          summary: "Camunda is not reachable"

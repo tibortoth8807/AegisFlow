@@ -1,0 +1,214 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<bpmn:definitions xmlns:bpmn="http://www.omg.org/spec/BPMN/20100524/MODEL" xmlns:bpmndi="http://www.omg.org/spec/BPMN/20100524/DI" xmlns:dc="http://www.omg.org/spec/DD/20100524/DC" xmlns:di="http://www.omg.org/spec/DD/20100524/DI" xmlns:zeebe="http://camunda.org/schema/zeebe/1.0" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xmlns:modeler="http://camunda.org/schema/modeler/1.0" id="Definitions_accessGrant" targetNamespace="http://bpmn.io/schema/bpmn" exporter="Camunda Modeler" exporterVersion="5.40.0" modeler:executionPlatform="Camunda Cloud" modeler:executionPlatformVersion="8.10.0">
+  <bpmn:process id="access-grant" name="Access grant" isExecutable="true">
+    <bpmn:documentation>Granted access until it ends: expiry, periodic review by the application owner, or revocation (leaver, manual).</bpmn:documentation>
+    <bpmn:startEvent id="Start_granted" name="Access granted">
+      <bpmn:extensionElements><zeebe:ioMapping><zeebe:output source="=string(now() + duration(&quot;P&quot; + string(validDays) + &quot;D&quot;))" target="expiresAt" /></zeebe:ioMapping></bpmn:extensionElements>
+      <bpmn:outgoing>Flow_Start_granted_Gw_loop</bpmn:outgoing>
+      <bpmn:messageEventDefinition id="Start_granted_def" messageRef="Message_granted" />
+    </bpmn:startEvent>
+    <bpmn:exclusiveGateway id="Gw_loop">
+      <bpmn:incoming>Flow_Start_granted_Gw_loop</bpmn:incoming>
+      <bpmn:incoming>Flow_Gw_stillNeeded_Gw_loop</bpmn:incoming>
+      <bpmn:outgoing>Flow_Gw_loop_Gw_wait</bpmn:outgoing>
+    </bpmn:exclusiveGateway>
+    <bpmn:eventBasedGateway id="Gw_wait">
+      <bpmn:incoming>Flow_Gw_loop_Gw_wait</bpmn:incoming>
+      <bpmn:outgoing>Flow_Gw_wait_Catch_review</bpmn:outgoing>
+      <bpmn:outgoing>Flow_Gw_wait_Catch_expiry</bpmn:outgoing>
+      <bpmn:outgoing>Flow_Gw_wait_Catch_revoke</bpmn:outgoing>
+    </bpmn:eventBasedGateway>
+    <bpmn:intermediateCatchEvent id="Catch_review" name="Review due">
+      <bpmn:incoming>Flow_Gw_wait_Catch_review</bpmn:incoming>
+      <bpmn:outgoing>Flow_Catch_review_Task_review</bpmn:outgoing>
+      <bpmn:timerEventDefinition id="Catch_review_def"><bpmn:timeDuration xsi:type="bpmn:tFormalExpression">P90D</bpmn:timeDuration></bpmn:timerEventDefinition>
+    </bpmn:intermediateCatchEvent>
+    <bpmn:userTask id="Task_review" name="Confirm access is still needed">
+      <bpmn:extensionElements><zeebe:userTask /><zeebe:assignmentDefinition assignee="=ownerId" /><zeebe:formDefinition formId="access-review" /><zeebe:taskSchedule dueDate="=now() + duration(&quot;P14D&quot;)" /><zeebe:ioMapping><zeebe:output source="=decision" target="reviewDecision" /><zeebe:output source="=decidedBy" target="reviewedBy" /><zeebe:output source="=comment" target="reviewComment" /></zeebe:ioMapping></bpmn:extensionElements>
+      <bpmn:incoming>Flow_Catch_review_Task_review</bpmn:incoming>
+      <bpmn:outgoing>Flow_Task_review_Gw_stillNeeded</bpmn:outgoing>
+    </bpmn:userTask>
+    <bpmn:exclusiveGateway id="Gw_stillNeeded" name="Still needed?" default="Flow_Gw_stillNeeded_Gw_end">
+      <bpmn:incoming>Flow_Task_review_Gw_stillNeeded</bpmn:incoming>
+      <bpmn:outgoing>Flow_Gw_stillNeeded_Gw_loop</bpmn:outgoing>
+      <bpmn:outgoing>Flow_Gw_stillNeeded_Gw_end</bpmn:outgoing>
+    </bpmn:exclusiveGateway>
+    <bpmn:intermediateCatchEvent id="Catch_expiry" name="Access expires">
+      <bpmn:incoming>Flow_Gw_wait_Catch_expiry</bpmn:incoming>
+      <bpmn:outgoing>Flow_Catch_expiry_Gw_end</bpmn:outgoing>
+      <bpmn:timerEventDefinition id="Catch_expiry_def"><bpmn:timeDate xsi:type="bpmn:tFormalExpression">=date and time(expiresAt)</bpmn:timeDate></bpmn:timerEventDefinition>
+    </bpmn:intermediateCatchEvent>
+    <bpmn:intermediateCatchEvent id="Catch_revoke" name="Revocation requested">
+      <bpmn:incoming>Flow_Gw_wait_Catch_revoke</bpmn:incoming>
+      <bpmn:outgoing>Flow_Catch_revoke_Gw_end</bpmn:outgoing>
+      <bpmn:messageEventDefinition id="Catch_revoke_def" messageRef="Message_revoke" />
+    </bpmn:intermediateCatchEvent>
+    <bpmn:exclusiveGateway id="Gw_end">
+      <bpmn:incoming>Flow_Gw_stillNeeded_Gw_end</bpmn:incoming>
+      <bpmn:incoming>Flow_Catch_expiry_Gw_end</bpmn:incoming>
+      <bpmn:incoming>Flow_Catch_revoke_Gw_end</bpmn:incoming>
+      <bpmn:outgoing>Flow_Gw_end_Task_revoke</bpmn:outgoing>
+    </bpmn:exclusiveGateway>
+    <bpmn:serviceTask id="Task_revoke" name="Revoke access">
+      <bpmn:extensionElements><zeebe:taskDefinition type="revoke-access" retries="5" /></bpmn:extensionElements>
+      <bpmn:incoming>Flow_Gw_end_Task_revoke</bpmn:incoming>
+      <bpmn:outgoing>Flow_Task_revoke_Task_notifyEnded</bpmn:outgoing>
+    </bpmn:serviceTask>
+    <bpmn:serviceTask id="Task_notifyEnded" name="Notify: access ended">
+      <bpmn:extensionElements><zeebe:taskDefinition type="notify" retries="3" /><zeebe:taskHeaders><zeebe:header key="template" value="ended" /></zeebe:taskHeaders></bpmn:extensionElements>
+      <bpmn:incoming>Flow_Task_revoke_Task_notifyEnded</bpmn:incoming>
+      <bpmn:outgoing>Flow_Task_notifyEnded_End_ended</bpmn:outgoing>
+    </bpmn:serviceTask>
+    <bpmn:endEvent id="End_ended" name="Access ended">
+      <bpmn:incoming>Flow_Task_notifyEnded_End_ended</bpmn:incoming>
+    </bpmn:endEvent>
+    <bpmn:sequenceFlow id="Flow_Start_granted_Gw_loop" sourceRef="Start_granted" targetRef="Gw_loop" />
+    <bpmn:sequenceFlow id="Flow_Gw_loop_Gw_wait" sourceRef="Gw_loop" targetRef="Gw_wait" />
+    <bpmn:sequenceFlow id="Flow_Gw_wait_Catch_review" sourceRef="Gw_wait" targetRef="Catch_review" />
+    <bpmn:sequenceFlow id="Flow_Gw_wait_Catch_expiry" sourceRef="Gw_wait" targetRef="Catch_expiry" />
+    <bpmn:sequenceFlow id="Flow_Gw_wait_Catch_revoke" sourceRef="Gw_wait" targetRef="Catch_revoke" />
+    <bpmn:sequenceFlow id="Flow_Catch_review_Task_review" sourceRef="Catch_review" targetRef="Task_review" />
+    <bpmn:sequenceFlow id="Flow_Task_review_Gw_stillNeeded" sourceRef="Task_review" targetRef="Gw_stillNeeded" />
+    <bpmn:sequenceFlow id="Flow_Gw_stillNeeded_Gw_loop" name="yes" sourceRef="Gw_stillNeeded" targetRef="Gw_loop">
+      <bpmn:conditionExpression xsi:type="bpmn:tFormalExpression">=reviewDecision = &quot;keep&quot;</bpmn:conditionExpression>
+    </bpmn:sequenceFlow>
+    <bpmn:sequenceFlow id="Flow_Gw_stillNeeded_Gw_end" name="no" sourceRef="Gw_stillNeeded" targetRef="Gw_end" />
+    <bpmn:sequenceFlow id="Flow_Catch_expiry_Gw_end" sourceRef="Catch_expiry" targetRef="Gw_end" />
+    <bpmn:sequenceFlow id="Flow_Catch_revoke_Gw_end" sourceRef="Catch_revoke" targetRef="Gw_end" />
+    <bpmn:sequenceFlow id="Flow_Gw_end_Task_revoke" sourceRef="Gw_end" targetRef="Task_revoke" />
+    <bpmn:sequenceFlow id="Flow_Task_revoke_Task_notifyEnded" sourceRef="Task_revoke" targetRef="Task_notifyEnded" />
+    <bpmn:sequenceFlow id="Flow_Task_notifyEnded_End_ended" sourceRef="Task_notifyEnded" targetRef="End_ended" />
+  </bpmn:process>
+  <bpmn:message id="Message_granted" name="access-granted" />
+  <bpmn:message id="Message_revoke" name="access-revocation-requested">
+    <bpmn:extensionElements>
+      <zeebe:subscription correlationKey="=requestId" />
+    </bpmn:extensionElements>
+  </bpmn:message>
+  <bpmndi:BPMNDiagram id="access-grant_diagram">
+    <bpmndi:BPMNPlane id="access-grant_plane" bpmnElement="access-grant">
+      <bpmndi:BPMNShape id="Start_granted_di" bpmnElement="Start_granted">
+        <dc:Bounds x="142" y="202" width="36" height="36" />
+        <bpmndi:BPMNLabel>
+          <dc:Bounds x="117" y="243" width="87" height="14" />
+        </bpmndi:BPMNLabel>
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="Gw_loop_di" bpmnElement="Gw_loop" isMarkerVisible="true">
+        <dc:Bounds x="225" y="195" width="50" height="50" />
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="Gw_wait_di" bpmnElement="Gw_wait">
+        <dc:Bounds x="315" y="195" width="50" height="50" />
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="Catch_review_di" bpmnElement="Catch_review">
+        <dc:Bounds x="422" y="82" width="36" height="36" />
+        <bpmndi:BPMNLabel>
+          <dc:Bounds x="409" y="123" width="62" height="14" />
+        </bpmndi:BPMNLabel>
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="Task_review_di" bpmnElement="Task_review">
+        <dc:Bounds x="520" y="60" width="100" height="80" />
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="Gw_stillNeeded_di" bpmnElement="Gw_stillNeeded" isMarkerVisible="true">
+        <dc:Bounds x="675" y="75" width="50" height="50" />
+        <bpmndi:BPMNLabel>
+          <dc:Bounds x="660" y="130" width="81" height="14" />
+        </bpmndi:BPMNLabel>
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="Catch_expiry_di" bpmnElement="Catch_expiry">
+        <dc:Bounds x="422" y="202" width="36" height="36" />
+        <bpmndi:BPMNLabel>
+          <dc:Bounds x="397" y="243" width="87" height="14" />
+        </bpmndi:BPMNLabel>
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="Catch_revoke_di" bpmnElement="Catch_revoke">
+        <dc:Bounds x="422" y="322" width="36" height="36" />
+        <bpmndi:BPMNLabel>
+          <dc:Bounds x="385" y="363" width="110" height="28" />
+        </bpmndi:BPMNLabel>
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="Gw_end_di" bpmnElement="Gw_end" isMarkerVisible="true">
+        <dc:Bounds x="785" y="195" width="50" height="50" />
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="Task_revoke_di" bpmnElement="Task_revoke">
+        <dc:Bounds x="880" y="180" width="100" height="80" />
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="Task_notifyEnded_di" bpmnElement="Task_notifyEnded">
+        <dc:Bounds x="1030" y="180" width="100" height="80" />
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="End_ended_di" bpmnElement="End_ended">
+        <dc:Bounds x="1192" y="202" width="36" height="36" />
+        <bpmndi:BPMNLabel>
+          <dc:Bounds x="1173" y="243" width="74" height="14" />
+        </bpmndi:BPMNLabel>
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNEdge id="Flow_Start_granted_Gw_loop_di" bpmnElement="Flow_Start_granted_Gw_loop">
+        <di:waypoint x="178" y="220" />
+        <di:waypoint x="225" y="220" />
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="Flow_Gw_loop_Gw_wait_di" bpmnElement="Flow_Gw_loop_Gw_wait">
+        <di:waypoint x="275" y="220" />
+        <di:waypoint x="315" y="220" />
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="Flow_Gw_wait_Catch_review_di" bpmnElement="Flow_Gw_wait_Catch_review">
+        <di:waypoint x="340" y="195" />
+        <di:waypoint x="340" y="100" />
+        <di:waypoint x="422" y="100" />
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="Flow_Gw_wait_Catch_expiry_di" bpmnElement="Flow_Gw_wait_Catch_expiry">
+        <di:waypoint x="365" y="220" />
+        <di:waypoint x="422" y="220" />
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="Flow_Gw_wait_Catch_revoke_di" bpmnElement="Flow_Gw_wait_Catch_revoke">
+        <di:waypoint x="340" y="245" />
+        <di:waypoint x="340" y="340" />
+        <di:waypoint x="422" y="340" />
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="Flow_Catch_review_Task_review_di" bpmnElement="Flow_Catch_review_Task_review">
+        <di:waypoint x="458" y="100" />
+        <di:waypoint x="520" y="100" />
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="Flow_Task_review_Gw_stillNeeded_di" bpmnElement="Flow_Task_review_Gw_stillNeeded">
+        <di:waypoint x="620" y="100" />
+        <di:waypoint x="675" y="100" />
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="Flow_Gw_stillNeeded_Gw_loop_di" bpmnElement="Flow_Gw_stillNeeded_Gw_loop">
+        <di:waypoint x="700" y="75" />
+        <di:waypoint x="700" y="30" />
+        <di:waypoint x="250" y="30" />
+        <di:waypoint x="250" y="195" />
+        <bpmndi:BPMNLabel>
+          <dc:Bounds x="706" y="46" width="22" height="14" />
+        </bpmndi:BPMNLabel>
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="Flow_Gw_stillNeeded_Gw_end_di" bpmnElement="Flow_Gw_stillNeeded_Gw_end">
+        <di:waypoint x="725" y="100" />
+        <di:waypoint x="810" y="100" />
+        <di:waypoint x="810" y="195" />
+        <bpmndi:BPMNLabel>
+          <dc:Bounds x="756" y="82" width="16" height="14" />
+        </bpmndi:BPMNLabel>
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="Flow_Catch_expiry_Gw_end_di" bpmnElement="Flow_Catch_expiry_Gw_end">
+        <di:waypoint x="458" y="220" />
+        <di:waypoint x="785" y="220" />
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="Flow_Catch_revoke_Gw_end_di" bpmnElement="Flow_Catch_revoke_Gw_end">
+        <di:waypoint x="458" y="340" />
+        <di:waypoint x="810" y="340" />
+        <di:waypoint x="810" y="245" />
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="Flow_Gw_end_Task_revoke_di" bpmnElement="Flow_Gw_end_Task_revoke">
+        <di:waypoint x="835" y="220" />
+        <di:waypoint x="880" y="220" />
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="Flow_Task_revoke_Task_notifyEnded_di" bpmnElement="Flow_Task_revoke_Task_notifyEnded">
+        <di:waypoint x="980" y="220" />
+        <di:waypoint x="1030" y="220" />
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="Flow_Task_notifyEnded_End_ended_di" bpmnElement="Flow_Task_notifyEnded_End_ended">
+        <di:waypoint x="1130" y="220" />
+        <di:waypoint x="1192" y="220" />
+      </bpmndi:BPMNEdge>
+    </bpmndi:BPMNPlane>
+  </bpmndi:BPMNDiagram>
+</bpmn:definitions>

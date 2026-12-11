@@ -1,0 +1,16 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <!--
+    Talks to a Camunda 8 Orchestration Cluster over its REST API (v2) and runs job workers.
+    Deliberately a thin, readable client: the official C# SDK (Camunda.Orchestration.Sdk) can replace CamundaRestClient
+    behind ICamundaClient without touching the workers.
+  -->
+  <ItemGroup>
+    <PackageReference Include="Microsoft.Extensions.Hosting.Abstractions" />
+    <PackageReference Include="Microsoft.Extensions.Http" />
+    <PackageReference Include="Microsoft.Extensions.Options.ConfigurationExtensions" />
+    <PackageReference Include="prometheus-net" />
+  </ItemGroup>
+  <ItemGroup>
+    <InternalsVisibleTo Include="AegisFlow.UnitTests" />
+  </ItemGroup>
+</Project>

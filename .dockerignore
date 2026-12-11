@@ -1,0 +1,7 @@
+**/bin/
+**/obj/
+**/node_modules/
+frontend/
+docs/
+**/*.db
+.git/

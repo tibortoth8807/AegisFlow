@@ -1,0 +1,96 @@
+# Aegis Flow on your machine: Camunda 8.10 (Zeebe + Operate + Tasklist), the API, two worker replicas, PostgreSQL,
+# Mailpit, Prometheus and Grafana.
+#
+#   docker compose up --build
+#
+#   API            http://localhost:5090   (requests.http has a walkthrough)
+#   Operate        http://localhost:8088/operate      Tasklist  http://localhost:8088/tasklist   (demo / demo)
+#   Grafana        http://localhost:3000   (dashboard "Aegis Flow")
+#   Prometheus     http://localhost:9090
+#   Mailpit        http://localhost:8025   (the mails the notify worker sends)
+#
+# Camunda 8 Self-Managed is free for development and testing; production use needs a Camunda licence.
+# With a real LDAP server: docker compose -f docker-compose.yml -f docker-compose.ldap.yml up --build
+
+x-aegisflow-env: &aegisflow-env
+  Camunda__RestAddress: http://camunda:8080
+  Database__Provider: Postgres
+  ConnectionStrings__AegisFlow: Host=postgres;Database=aegisflow;Username=aegis;Password=aegis
+  Mail__SmtpHost: mailpit
+  Mail__SmtpPort: "1025"
+  Logging__LogLevel__Default: Information
+
+services:
+  camunda:
+    image: camunda/camunda:8.10.0
+    ports: ["8088:8080", "9600:9600"]
+    environment:
+      CAMUNDA_SECURITY_AUTHENTICATION_UNPROTECTEDAPI: "true"
+      CAMUNDA_SECURITY_AUTHORIZATIONS_ENABLED: "false"
+      CAMUNDA_DATA_SECONDARY_STORAGE_TYPE: rdbms
+      CAMUNDA_DATA_SECONDARY_STORAGE_RDBMS_URL: jdbc:h2:file:/usr/local/camunda/data/h2db
+      CAMUNDA_DATA_SECONDARY_STORAGE_RDBMS_USERNAME: sa
+      CAMUNDA_DATA_SECONDARY_STORAGE_RDBMS_PASSWORD: ""
+    volumes: ["camunda-data:/usr/local/camunda/data"]
+    healthcheck:
+      test: ["CMD-SHELL", "timeout 5 bash -c '</dev/tcp/localhost/9600' || exit 1"]
+      interval: 10s
+      retries: 30
+
+  postgres:
+    image: postgres:17
+    environment: { POSTGRES_DB: aegisflow, POSTGRES_USER: aegis, POSTGRES_PASSWORD: aegis }
+    volumes: ["postgres-data:/var/lib/postgresql/data"]
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U aegis"]
+      interval: 5s
+      retries: 20
+
+  mailpit:
+    image: axllent/mailpit:latest
+    ports: ["8025:8025"]
+
+  api:
+    build: { context: ., dockerfile: src/AegisFlow.Api/Dockerfile }
+    ports: ["5090:8080"]
+    environment:
+      <<: *aegisflow-env
+      Camunda__DeployOnStartup: "true"
+      Cors__Origins__0: http://localhost:5174
+    depends_on:
+      camunda: { condition: service_healthy }
+      postgres: { condition: service_healthy }
+    healthcheck:
+      test: ["CMD-SHELL", "timeout 3 bash -c '</dev/tcp/localhost/8080' || exit 1"]
+      interval: 5s
+      retries: 30
+
+  workers:
+    build: { context: ., dockerfile: src/AegisFlow.Workers/Dockerfile }
+    environment:
+      <<: *aegisflow-env
+      Ldap__SimulateOutage: "false"
+    deploy: { replicas: 2 }
+    depends_on:
+      api: { condition: service_healthy }
+
+  prometheus:
+    image: prom/prometheus:v3.5.0
+    ports: ["9090:9090"]
+    volumes: ["./ops/prometheus:/etc/prometheus:ro"]
+    command: ["--config.file=/etc/prometheus/prometheus.yml"]
+
+  grafana:
+    image: grafana/grafana:12.1.0
+    ports: ["3000:3000"]
+    environment:
+      GF_AUTH_ANONYMOUS_ENABLED: "true"
+      GF_AUTH_ANONYMOUS_ORG_ROLE: Admin
+      GF_DASHBOARDS_DEFAULT_HOME_DASHBOARD_PATH: /var/lib/grafana/dashboards/aegis-flow.json
+    volumes:
+      - ./ops/grafana/provisioning:/etc/grafana/provisioning:ro
+      - ./ops/grafana/dashboards:/var/lib/grafana/dashboards:ro
+
+volumes:
+  camunda-data:
+  postgres-data:

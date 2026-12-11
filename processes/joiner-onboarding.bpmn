@@ -1,0 +1,157 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<bpmn:definitions xmlns:bpmn="http://www.omg.org/spec/BPMN/20100524/MODEL" xmlns:bpmndi="http://www.omg.org/spec/BPMN/20100524/DI" xmlns:dc="http://www.omg.org/spec/DD/20100524/DC" xmlns:di="http://www.omg.org/spec/DD/20100524/DI" xmlns:zeebe="http://camunda.org/schema/zeebe/1.0" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xmlns:modeler="http://camunda.org/schema/modeler/1.0" id="Definitions_joinerOnboarding" targetNamespace="http://bpmn.io/schema/bpmn" exporter="Camunda Modeler" exporterVersion="5.40.0" modeler:executionPlatform="Camunda Cloud" modeler:executionPlatformVersion="8.10.0">
+  <bpmn:process id="joiner-onboarding" name="Joiner onboarding" isExecutable="true">
+    <bpmn:documentation>A new employee: directory account, mandatory trainings and the default access of the team, in parallel; active on the start date.</bpmn:documentation>
+    <bpmn:startEvent id="Start_registered" name="Joiner registered">
+      <bpmn:outgoing>Flow_Start_registered_Gw_fork</bpmn:outgoing>
+    </bpmn:startEvent>
+    <bpmn:parallelGateway id="Gw_fork">
+      <bpmn:incoming>Flow_Start_registered_Gw_fork</bpmn:incoming>
+      <bpmn:outgoing>Flow_Gw_fork_Task_createAccount</bpmn:outgoing>
+      <bpmn:outgoing>Flow_Gw_fork_Task_assignTrainings</bpmn:outgoing>
+      <bpmn:outgoing>Flow_Gw_fork_Call_defaultAccess</bpmn:outgoing>
+    </bpmn:parallelGateway>
+    <bpmn:serviceTask id="Task_createAccount" name="Create directory account">
+      <bpmn:extensionElements><zeebe:taskDefinition type="create-account" retries="5" /></bpmn:extensionElements>
+      <bpmn:incoming>Flow_Gw_fork_Task_createAccount</bpmn:incoming>
+      <bpmn:outgoing>Flow_Task_createAccount_Gw_join</bpmn:outgoing>
+    </bpmn:serviceTask>
+    <bpmn:serviceTask id="Task_assignTrainings" name="Assign mandatory trainings">
+      <bpmn:extensionElements><zeebe:taskDefinition type="assign-trainings" retries="3" /></bpmn:extensionElements>
+      <bpmn:incoming>Flow_Gw_fork_Task_assignTrainings</bpmn:incoming>
+      <bpmn:outgoing>Flow_Task_assignTrainings_Gw_join</bpmn:outgoing>
+    </bpmn:serviceTask>
+    <bpmn:callActivity id="Call_defaultAccess" name="Request default access">
+      <bpmn:extensionElements><zeebe:calledElement processId="access-request" propagateAllChildVariables="false" propagateAllParentVariables="false" /><zeebe:ioMapping><zeebe:input source="=access.requestId" target="requestId" /><zeebe:input source="=access.appCode" target="appCode" /><zeebe:input source="=access.appName" target="appName" /><zeebe:input source="=access.ownerId" target="ownerId" /><zeebe:input source="=access.role" target="role" /><zeebe:input source="=access.roleValidityDays" target="roleValidityDays" /><zeebe:input source="=access.privileged" target="privileged" /><zeebe:input source="=access.risk" target="risk" /><zeebe:input source="=access.provisioning" target="provisioning" /><zeebe:input source="=access.requiredCourse" target="requiredCourse" /><zeebe:input source="=managerId" target="requesterId" /><zeebe:input source="=employeeId" target="beneficiaryId" /><zeebe:input source="=displayName" target="beneficiaryName" /><zeebe:input source="=employeeType" target="beneficiaryType" /><zeebe:input source="=managerId" target="managerId" /><zeebe:input source="=true" target="requestedByManager" /><zeebe:input source="=true" target="onboarding" /><zeebe:input source="=&quot;Default access of the team for a new joiner&quot;" target="justification" /><zeebe:output source="=lastDecision" target="lastDecision" /></zeebe:ioMapping></bpmn:extensionElements>
+      <bpmn:incoming>Flow_Gw_fork_Call_defaultAccess</bpmn:incoming>
+      <bpmn:outgoing>Flow_Call_defaultAccess_Gw_join</bpmn:outgoing>
+      <bpmn:multiInstanceLoopCharacteristics><bpmn:extensionElements><zeebe:loopCharacteristics inputCollection="=defaultAccess" inputElement="access" outputCollection="accessOutcomes" outputElement="={app: access.appCode, role: access.role, outcome: lastDecision}" /></bpmn:extensionElements></bpmn:multiInstanceLoopCharacteristics>
+    </bpmn:callActivity>
+    <bpmn:parallelGateway id="Gw_join">
+      <bpmn:incoming>Flow_Task_createAccount_Gw_join</bpmn:incoming>
+      <bpmn:incoming>Flow_Task_assignTrainings_Gw_join</bpmn:incoming>
+      <bpmn:incoming>Flow_Call_defaultAccess_Gw_join</bpmn:incoming>
+      <bpmn:outgoing>Flow_Gw_join_Catch_startDate</bpmn:outgoing>
+    </bpmn:parallelGateway>
+    <bpmn:intermediateCatchEvent id="Catch_startDate" name="Start date reached">
+      <bpmn:incoming>Flow_Gw_join_Catch_startDate</bpmn:incoming>
+      <bpmn:outgoing>Flow_Catch_startDate_Task_activate</bpmn:outgoing>
+      <bpmn:timerEventDefinition id="Catch_startDate_def"><bpmn:timeDate xsi:type="bpmn:tFormalExpression">=date and time(startDate)</bpmn:timeDate></bpmn:timerEventDefinition>
+    </bpmn:intermediateCatchEvent>
+    <bpmn:serviceTask id="Task_activate" name="Activate employee">
+      <bpmn:extensionElements><zeebe:taskDefinition type="activate-employee" retries="3" /></bpmn:extensionElements>
+      <bpmn:incoming>Flow_Catch_startDate_Task_activate</bpmn:incoming>
+      <bpmn:outgoing>Flow_Task_activate_Task_welcome</bpmn:outgoing>
+    </bpmn:serviceTask>
+    <bpmn:userTask id="Task_welcome" name="Welcome the joiner">
+      <bpmn:extensionElements><zeebe:userTask /><zeebe:assignmentDefinition assignee="=managerId" /><zeebe:formDefinition formId="welcome-checklist" /><zeebe:ioMapping><zeebe:output source="=decidedBy" target="welcomedBy" /></zeebe:ioMapping></bpmn:extensionElements>
+      <bpmn:incoming>Flow_Task_activate_Task_welcome</bpmn:incoming>
+      <bpmn:outgoing>Flow_Task_welcome_End_onboarded</bpmn:outgoing>
+    </bpmn:userTask>
+    <bpmn:endEvent id="End_onboarded" name="Joiner onboarded">
+      <bpmn:incoming>Flow_Task_welcome_End_onboarded</bpmn:incoming>
+    </bpmn:endEvent>
+    <bpmn:sequenceFlow id="Flow_Start_registered_Gw_fork" sourceRef="Start_registered" targetRef="Gw_fork" />
+    <bpmn:sequenceFlow id="Flow_Gw_fork_Task_createAccount" sourceRef="Gw_fork" targetRef="Task_createAccount" />
+    <bpmn:sequenceFlow id="Flow_Task_createAccount_Gw_join" sourceRef="Task_createAccount" targetRef="Gw_join" />
+    <bpmn:sequenceFlow id="Flow_Gw_fork_Task_assignTrainings" sourceRef="Gw_fork" targetRef="Task_assignTrainings" />
+    <bpmn:sequenceFlow id="Flow_Task_assignTrainings_Gw_join" sourceRef="Task_assignTrainings" targetRef="Gw_join" />
+    <bpmn:sequenceFlow id="Flow_Gw_fork_Call_defaultAccess" sourceRef="Gw_fork" targetRef="Call_defaultAccess" />
+    <bpmn:sequenceFlow id="Flow_Call_defaultAccess_Gw_join" sourceRef="Call_defaultAccess" targetRef="Gw_join" />
+    <bpmn:sequenceFlow id="Flow_Gw_join_Catch_startDate" sourceRef="Gw_join" targetRef="Catch_startDate" />
+    <bpmn:sequenceFlow id="Flow_Catch_startDate_Task_activate" sourceRef="Catch_startDate" targetRef="Task_activate" />
+    <bpmn:sequenceFlow id="Flow_Task_activate_Task_welcome" sourceRef="Task_activate" targetRef="Task_welcome" />
+    <bpmn:sequenceFlow id="Flow_Task_welcome_End_onboarded" sourceRef="Task_welcome" targetRef="End_onboarded" />
+  </bpmn:process>
+  <bpmndi:BPMNDiagram id="joiner-onboarding_diagram">
+    <bpmndi:BPMNPlane id="joiner-onboarding_plane" bpmnElement="joiner-onboarding">
+      <bpmndi:BPMNShape id="Start_registered_di" bpmnElement="Start_registered">
+        <dc:Bounds x="142" y="222" width="36" height="36" />
+        <bpmndi:BPMNLabel>
+          <dc:Bounds x="107" y="263" width="105" height="14" />
+        </bpmndi:BPMNLabel>
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="Gw_fork_di" bpmnElement="Gw_fork">
+        <dc:Bounds x="235" y="215" width="50" height="50" />
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="Task_createAccount_di" bpmnElement="Task_createAccount">
+        <dc:Bounds x="350" y="70" width="100" height="80" />
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="Task_assignTrainings_di" bpmnElement="Task_assignTrainings">
+        <dc:Bounds x="350" y="200" width="100" height="80" />
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="Call_defaultAccess_di" bpmnElement="Call_defaultAccess">
+        <dc:Bounds x="350" y="330" width="100" height="80" />
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="Gw_join_di" bpmnElement="Gw_join">
+        <dc:Bounds x="515" y="215" width="50" height="50" />
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="Catch_startDate_di" bpmnElement="Catch_startDate">
+        <dc:Bounds x="622" y="222" width="36" height="36" />
+        <bpmndi:BPMNLabel>
+          <dc:Bounds x="585" y="263" width="110" height="28" />
+        </bpmndi:BPMNLabel>
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="Task_activate_di" bpmnElement="Task_activate">
+        <dc:Bounds x="710" y="200" width="100" height="80" />
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="Task_welcome_di" bpmnElement="Task_welcome">
+        <dc:Bounds x="860" y="200" width="100" height="80" />
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="End_onboarded_di" bpmnElement="End_onboarded">
+        <dc:Bounds x="1032" y="222" width="36" height="36" />
+        <bpmndi:BPMNLabel>
+          <dc:Bounds x="1000" y="263" width="99" height="14" />
+        </bpmndi:BPMNLabel>
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNEdge id="Flow_Start_registered_Gw_fork_di" bpmnElement="Flow_Start_registered_Gw_fork">
+        <di:waypoint x="178" y="240" />
+        <di:waypoint x="235" y="240" />
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="Flow_Gw_fork_Task_createAccount_di" bpmnElement="Flow_Gw_fork_Task_createAccount">
+        <di:waypoint x="260" y="215" />
+        <di:waypoint x="260" y="110" />
+        <di:waypoint x="350" y="110" />
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="Flow_Task_createAccount_Gw_join_di" bpmnElement="Flow_Task_createAccount_Gw_join">
+        <di:waypoint x="450" y="110" />
+        <di:waypoint x="540" y="110" />
+        <di:waypoint x="540" y="215" />
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="Flow_Gw_fork_Task_assignTrainings_di" bpmnElement="Flow_Gw_fork_Task_assignTrainings">
+        <di:waypoint x="285" y="240" />
+        <di:waypoint x="350" y="240" />
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="Flow_Task_assignTrainings_Gw_join_di" bpmnElement="Flow_Task_assignTrainings_Gw_join">
+        <di:waypoint x="450" y="240" />
+        <di:waypoint x="515" y="240" />
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="Flow_Gw_fork_Call_defaultAccess_di" bpmnElement="Flow_Gw_fork_Call_defaultAccess">
+        <di:waypoint x="260" y="265" />
+        <di:waypoint x="260" y="370" />
+        <di:waypoint x="350" y="370" />
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="Flow_Call_defaultAccess_Gw_join_di" bpmnElement="Flow_Call_defaultAccess_Gw_join">
+        <di:waypoint x="450" y="370" />
+        <di:waypoint x="540" y="370" />
+        <di:waypoint x="540" y="265" />
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="Flow_Gw_join_Catch_startDate_di" bpmnElement="Flow_Gw_join_Catch_startDate">
+        <di:waypoint x="565" y="240" />
+        <di:waypoint x="622" y="240" />
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="Flow_Catch_startDate_Task_activate_di" bpmnElement="Flow_Catch_startDate_Task_activate">
+        <di:waypoint x="658" y="240" />
+        <di:waypoint x="710" y="240" />
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="Flow_Task_activate_Task_welcome_di" bpmnElement="Flow_Task_activate_Task_welcome">
+        <di:waypoint x="810" y="240" />
+        <di:waypoint x="860" y="240" />
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="Flow_Task_welcome_End_onboarded_di" bpmnElement="Flow_Task_welcome_End_onboarded">
+        <di:waypoint x="960" y="240" />
+        <di:waypoint x="1032" y="240" />
+      </bpmndi:BPMNEdge>
+    </bpmndi:BPMNPlane>
+  </bpmndi:BPMNDiagram>
+</bpmn:definitions>

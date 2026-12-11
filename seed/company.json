@@ -1,0 +1,2995 @@
+{
+ "company": "Aegis (fictional)",
+ "personas": {
+  "employee": "E10033",
+  "manager": "E10010",
+  "owner": "E10004",
+  "hr": "E10002",
+  "security": "E10006",
+  "admin": "E10007"
+ },
+ "employees": [
+  {
+   "id": "E10001",
+   "name": "Tímea Farkas",
+   "title": "Chief Executive Officer",
+   "team": "Leadership",
+   "department": "Executive Office",
+   "managerId": null,
+   "type": "internal",
+   "email": "timea.farkas@aegis.example",
+   "location": "Debrecen",
+   "status": "active",
+   "startDaysAgo": 713,
+   "groups": []
+  },
+  {
+   "id": "E10002",
+   "name": "Sándor Lakatos",
+   "title": "Head of People & Culture",
+   "team": "HR Operations",
+   "department": "People & Culture",
+   "managerId": "E10001",
+   "type": "internal",
+   "email": "sandor.lakatos@aegis.example",
+   "location": "Budapest",
+   "status": "active",
+   "startDaysAgo": 1868,
+   "groups": [
+    "hr"
+   ]
+  },
+  {
+   "id": "E10003",
+   "name": "Olena Shevchenko",
+   "title": "Chief Financial Officer",
+   "team": "Accounting",
+   "department": "Finance",
+   "managerId": "E10001",
+   "type": "internal",
+   "email": "olena.shevchenko@aegis.example",
+   "location": "Debrecen",
+   "status": "active",
+   "startDaysAgo": 3022,
+   "groups": []
+  },
+  {
+   "id": "E10004",
+   "name": "Gergő Kovács",
+   "title": "Head of Sales",
+   "team": "Sales Central Europe",
+   "department": "Sales",
+   "managerId": "E10001",
+   "type": "internal",
+   "email": "gergo.kovacs@aegis.example",
+   "location": "Debrecen",
+   "status": "active",
+   "startDaysAgo": 205,
+   "groups": []
+  },
+  {
+   "id": "E10005",
+   "name": "Priya Patel",
+   "title": "Chief Technology Officer",
+   "team": "Platform",
+   "department": "Engineering",
+   "managerId": "E10001",
+   "type": "internal",
+   "email": "priya.patel@aegis.example",
+   "location": "Remote",
+   "status": "active",
+   "startDaysAgo": 1838,
+   "groups": []
+  },
+  {
+   "id": "E10006",
+   "name": "Mia Gruber",
+   "title": "Chief Information Security Officer",
+   "team": "Security Operations",
+   "department": "Information Security",
+   "managerId": "E10001",
+   "type": "internal",
+   "email": "mia.gruber@aegis.example",
+   "location": "Vienna",
+   "status": "active",
+   "startDaysAgo": 481,
+   "groups": [
+    "security-officers"
+   ]
+  },
+  {
+   "id": "E10007",
+   "name": "Márton Papp",
+   "title": "Head of IT Services",
+   "team": "Service Desk",
+   "department": "IT Services",
+   "managerId": "E10005",
+   "type": "internal",
+   "email": "marton.papp@aegis.example",
+   "location": "Budapest",
+   "status": "active",
+   "startDaysAgo": 2591,
+   "groups": [
+    "app-admins"
+   ]
+  },
+  {
+   "id": "E10008",
+   "name": "Réka Szabó",
+   "title": "Talent Acquisition Lead",
+   "team": "Talent Acquisition",
+   "department": "People & Culture",
+   "managerId": "E10002",
+   "type": "internal",
+   "email": "reka.szabo@aegis.example",
+   "location": "Budapest",
+   "status": "active",
+   "startDaysAgo": 2774,
+   "groups": [
+    "hr"
+   ]
+  },
+  {
+   "id": "E10009",
+   "name": "Arjun Patel",
+   "title": "Head of Controlling",
+   "team": "Controlling",
+   "department": "Finance",
+   "managerId": "E10003",
+   "type": "internal",
+   "email": "arjun.patel@aegis.example",
+   "location": "Remote",
+   "status": "active",
+   "startDaysAgo": 2134,
+   "groups": []
+  },
+  {
+   "id": "E10010",
+   "name": "Anna Oláh",
+   "title": "Sales Analytics Manager",
+   "team": "Sales Analytics",
+   "department": "Sales",
+   "managerId": "E10004",
+   "type": "internal",
+   "email": "anna.olah@aegis.example",
+   "location": "Budapest",
+   "status": "active",
+   "startDaysAgo": 2203,
+   "groups": []
+  },
+  {
+   "id": "E10011",
+   "name": "Sándor Papp",
+   "title": "Customer Success Manager",
+   "team": "Customer Success",
+   "department": "Sales",
+   "managerId": "E10004",
+   "type": "internal",
+   "email": "sandor.papp@aegis.example",
+   "location": "Budapest",
+   "status": "active",
+   "startDaysAgo": 2158,
+   "groups": []
+  },
+  {
+   "id": "E10012",
+   "name": "Tímea Papp",
+   "title": "Engineering Manager, Identity & Access",
+   "team": "Identity & Access",
+   "department": "Engineering",
+   "managerId": "E10005",
+   "type": "internal",
+   "email": "timea.papp@aegis.example",
+   "location": "Budapest",
+   "status": "active",
+   "startDaysAgo": 1591,
+   "groups": []
+  },
+  {
+   "id": "E10013",
+   "name": "Ioana Popescu",
+   "title": "Engineering Manager, Web Applications",
+   "team": "Web Applications",
+   "department": "Engineering",
+   "managerId": "E10005",
+   "type": "internal",
+   "email": "ioana.popescu@aegis.example",
+   "location": "Budapest",
+   "status": "active",
+   "startDaysAgo": 407,
+   "groups": []
+  },
+  {
+   "id": "E10014",
+   "name": "Péter Oláh",
+   "title": "Engineering Manager, Data",
+   "team": "Data Engineering",
+   "department": "Engineering",
+   "managerId": "E10005",
+   "type": "internal",
+   "email": "peter.olah@aegis.example",
+   "location": "Budapest",
+   "status": "active",
+   "startDaysAgo": 1422,
+   "groups": []
+  },
+  {
+   "id": "E10015",
+   "name": "Gergő Horváth",
+   "title": "Workplace IT Lead",
+   "team": "Workplace IT",
+   "department": "IT Services",
+   "managerId": "E10007",
+   "type": "internal",
+   "email": "gergo.horvath@aegis.example",
+   "location": "Budapest",
+   "status": "active",
+   "startDaysAgo": 2452,
+   "groups": [
+    "app-admins"
+   ]
+  },
+  {
+   "id": "E10016",
+   "name": "Mia Huber",
+   "title": "HR Administrator",
+   "team": "HR Operations",
+   "department": "People & Culture",
+   "managerId": "E10002",
+   "type": "internal",
+   "email": "mia.huber@aegis.example",
+   "location": "Vienna",
+   "status": "active",
+   "startDaysAgo": 3181,
+   "groups": [
+    "hr"
+   ]
+  },
+  {
+   "id": "E10017",
+   "name": "Ioana Ionescu",
+   "title": "HR Administrator",
+   "team": "HR Operations",
+   "department": "People & Culture",
+   "managerId": "E10002",
+   "type": "internal",
+   "email": "ioana.ionescu@aegis.example",
+   "location": "Budapest",
+   "status": "active",
+   "startDaysAgo": 3028,
+   "groups": [
+    "hr"
+   ]
+  },
+  {
+   "id": "E10018",
+   "name": "Inês Ferreira",
+   "title": "HR Administrator",
+   "team": "HR Operations",
+   "department": "People & Culture",
+   "managerId": "E10002",
+   "type": "internal",
+   "email": "ines.ferreira@aegis.example",
+   "location": "Lisbon",
+   "status": "active",
+   "startDaysAgo": 1953,
+   "groups": [
+    "hr"
+   ]
+  },
+  {
+   "id": "E10019",
+   "name": "Csilla Lakatos",
+   "title": "Recruiter",
+   "team": "Talent Acquisition",
+   "department": "People & Culture",
+   "managerId": "E10008",
+   "type": "internal",
+   "email": "csilla.lakatos@aegis.example",
+   "location": "Budapest",
+   "status": "active",
+   "startDaysAgo": 851,
+   "groups": []
+  },
+  {
+   "id": "E10020",
+   "name": "Péter Varga",
+   "title": "Senior Recruiter",
+   "team": "Talent Acquisition",
+   "department": "People & Culture",
+   "managerId": "E10008",
+   "type": "internal",
+   "email": "peter.varga@aegis.example",
+   "location": "Budapest",
+   "status": "active",
+   "startDaysAgo": 645,
+   "groups": []
+  },
+  {
+   "id": "E10021",
+   "name": "Péter Horváth",
+   "title": "Senior Recruiter",
+   "team": "Talent Acquisition",
+   "department": "People & Culture",
+   "managerId": "E10008",
+   "type": "internal",
+   "email": "peter.horvath@aegis.example",
+   "location": "Debrecen",
+   "status": "active",
+   "startDaysAgo": 2219,
+   "groups": []
+  },
+  {
+   "id": "E10022",
+   "name": "Gabriella Lakatos",
+   "title": "Senior Accountant",
+   "team": "Accounting",
+   "department": "Finance",
+   "managerId": "E10003",
+   "type": "internal",
+   "email": "gabriella.lakatos@aegis.example",
+   "location": "Budapest",
+   "status": "active",
+   "startDaysAgo": 2772,
+   "groups": []
+  },
+  {
+   "id": "E10023",
+   "name": "Tiago Silva",
+   "title": "Senior Accountant",
+   "team": "Accounting",
+   "department": "Finance",
+   "managerId": "E10003",
+   "type": "internal",
+   "email": "tiago.silva@aegis.example",
+   "location": "Lisbon",
+   "status": "active",
+   "startDaysAgo": 1403,
+   "groups": []
+  },
+  {
+   "id": "E10024",
+   "name": "Márton Juhász",
+   "title": "Senior Accountant",
+   "team": "Accounting",
+   "department": "Finance",
+   "managerId": "E10003",
+   "type": "internal",
+   "email": "marton.juhasz@aegis.example",
+   "location": "Budapest",
+   "status": "active",
+   "startDaysAgo": 2026,
+   "groups": []
+  },
+  {
+   "id": "E10025",
+   "name": "István Mészáros",
+   "title": "Business Analyst",
+   "team": "Controlling",
+   "department": "Finance",
+   "managerId": "E10009",
+   "type": "internal",
+   "email": "istvan.meszaros@aegis.example",
+   "location": "Debrecen",
+   "status": "active",
+   "startDaysAgo": 2925,
+   "groups": []
+  },
+  {
+   "id": "E10026",
+   "name": "Lena Schmidt",
+   "title": "Financial Controller",
+   "team": "Controlling",
+   "department": "Finance",
+   "managerId": "E10009",
+   "type": "internal",
+   "email": "lena.schmidt@aegis.example",
+   "location": "Vienna",
+   "status": "active",
+   "startDaysAgo": 1863,
+   "groups": []
+  },
+  {
+   "id": "E10027",
+   "name": "Lena Wagner",
+   "title": "Business Analyst",
+   "team": "Controlling",
+   "department": "Finance",
+   "managerId": "E10009",
+   "type": "internal",
+   "email": "lena.wagner@aegis.example",
+   "location": "Vienna",
+   "status": "active",
+   "startDaysAgo": 1631,
+   "groups": []
+  },
+  {
+   "id": "E10028",
+   "name": "Eszter Kiss",
+   "title": "Account Manager",
+   "team": "Sales Central Europe",
+   "department": "Sales",
+   "managerId": "E10004",
+   "type": "internal",
+   "email": "eszter.kiss@aegis.example",
+   "location": "Debrecen",
+   "status": "active",
+   "startDaysAgo": 568,
+   "groups": []
+  },
+  {
+   "id": "E10029",
+   "name": "Rafael Ferreira",
+   "title": "Account Manager",
+   "team": "Sales Central Europe",
+   "department": "Sales",
+   "managerId": "E10004",
+   "type": "internal",
+   "email": "rafael.ferreira@aegis.example",
+   "location": "Lisbon",
+   "status": "active",
+   "startDaysAgo": 1091,
+   "groups": []
+  },
+  {
+   "id": "E10030",
+   "name": "Maximilian Becker",
+   "title": "Account Manager",
+   "team": "Sales Central Europe",
+   "department": "Sales",
+   "managerId": "E10004",
+   "type": "internal",
+   "email": "maximilian.becker@aegis.example",
+   "location": "Berlin",
+   "status": "active",
+   "startDaysAgo": 3022,
+   "groups": []
+  },
+  {
+   "id": "E10031",
+   "name": "Mia Wagner",
+   "title": "Sales Representative",
+   "team": "Sales Central Europe",
+   "department": "Sales",
+   "managerId": "E10004",
+   "type": "internal",
+   "email": "mia.wagner@aegis.example",
+   "location": "Vienna",
+   "status": "active",
+   "startDaysAgo": 2790,
+   "groups": []
+  },
+  {
+   "id": "E10032",
+   "name": "Beatriz Santos",
+   "title": "Account Manager",
+   "team": "Sales Central Europe",
+   "department": "Sales",
+   "managerId": "E10004",
+   "type": "internal",
+   "email": "beatriz.santos@aegis.example",
+   "location": "Lisbon",
+   "status": "active",
+   "startDaysAgo": 1399,
+   "groups": []
+  },
+  {
+   "id": "E10033",
+   "name": "Ferenc Oláh",
+   "title": "Senior Analyst",
+   "team": "Sales Analytics",
+   "department": "Sales",
+   "managerId": "E10010",
+   "type": "internal",
+   "email": "ferenc.olah@aegis.example",
+   "location": "Budapest",
+   "status": "active",
+   "startDaysAgo": 1130,
+   "groups": []
+  },
+  {
+   "id": "E10034",
+   "name": "Sophie Huber",
+   "title": "Senior Analyst",
+   "team": "Sales Analytics",
+   "department": "Sales",
+   "managerId": "E10010",
+   "type": "internal",
+   "email": "sophie.huber@aegis.example",
+   "location": "Berlin",
+   "status": "active",
+   "startDaysAgo": 314,
+   "groups": []
+  },
+  {
+   "id": "E10035",
+   "name": "Eszter Simon",
+   "title": "Sales Analyst",
+   "team": "Sales Analytics",
+   "department": "Sales",
+   "managerId": "E10010",
+   "type": "internal",
+   "email": "eszter.simon@aegis.example",
+   "location": "Budapest",
+   "status": "active",
+   "startDaysAgo": 2175,
+   "groups": []
+  },
+  {
+   "id": "E10036",
+   "name": "Nóra Molnár",
+   "title": "Senior Analyst",
+   "team": "Sales Analytics",
+   "department": "Sales",
+   "managerId": "E10010",
+   "type": "internal",
+   "email": "nora.molnar@aegis.example",
+   "location": "Budapest",
+   "status": "active",
+   "startDaysAgo": 1162,
+   "groups": []
+  },
+  {
+   "id": "E10037",
+   "name": "Inês Silva",
+   "title": "Senior Analyst",
+   "team": "Sales Analytics",
+   "department": "Sales",
+   "managerId": "E10010",
+   "type": "internal",
+   "email": "ines.silva@aegis.example",
+   "location": "Lisbon",
+   "status": "active",
+   "startDaysAgo": 2963,
+   "groups": []
+  },
+  {
+   "id": "E10038",
+   "name": "Zsófia Szabó",
+   "title": "Customer Success Specialist",
+   "team": "Customer Success",
+   "department": "Sales",
+   "managerId": "E10011",
+   "type": "internal",
+   "email": "zsofia.szabo@aegis.example",
+   "location": "Debrecen",
+   "status": "active",
+   "startDaysAgo": 2257,
+   "groups": []
+  },
+  {
+   "id": "E10039",
+   "name": "Márton Németh",
+   "title": "Customer Success Specialist",
+   "team": "Customer Success",
+   "department": "Sales",
+   "managerId": "E10011",
+   "type": "internal",
+   "email": "marton.nemeth@aegis.example",
+   "location": "Budapest",
+   "status": "active",
+   "startDaysAgo": 1298,
+   "groups": []
+  },
+  {
+   "id": "E10040",
+   "name": "Gergő Takács",
+   "title": "Customer Success Specialist",
+   "team": "Customer Success",
+   "department": "Sales",
+   "managerId": "E10011",
+   "type": "internal",
+   "email": "gergo.takacs@aegis.example",
+   "location": "Debrecen",
+   "status": "active",
+   "startDaysAgo": 3165,
+   "groups": []
+  },
+  {
+   "id": "E10041",
+   "name": "Anna Fekete",
+   "title": "Site Reliability Engineer",
+   "team": "Platform",
+   "department": "Engineering",
+   "managerId": "E10005",
+   "type": "internal",
+   "email": "anna.fekete@aegis.example",
+   "location": "Budapest",
+   "status": "active",
+   "startDaysAgo": 1943,
+   "groups": []
+  },
+  {
+   "id": "E10042",
+   "name": "Marek Novák",
+   "title": "DevOps Engineer",
+   "team": "Platform",
+   "department": "Engineering",
+   "managerId": "E10005",
+   "type": "internal",
+   "email": "marek.novak@aegis.example",
+   "location": "Remote",
+   "status": "active",
+   "startDaysAgo": 292,
+   "groups": []
+  },
+  {
+   "id": "E10043",
+   "name": "Eszter Farkas",
+   "title": "Site Reliability Engineer",
+   "team": "Platform",
+   "department": "Engineering",
+   "managerId": "E10005",
+   "type": "internal",
+   "email": "eszter.farkas@aegis.example",
+   "location": "Budapest",
+   "status": "active",
+   "startDaysAgo": 597,
+   "groups": []
+  },
+  {
+   "id": "E10044",
+   "name": "Zsófia Oláh",
+   "title": "Senior .NET Developer",
+   "team": "Platform",
+   "department": "Engineering",
+   "managerId": "E10005",
+   "type": "internal",
+   "email": "zsofia.olah@aegis.example",
+   "location": "Budapest",
+   "status": "active",
+   "startDaysAgo": 1094,
+   "groups": []
+  },
+  {
+   "id": "E10045",
+   "name": "Rafael Silva",
+   "title": "DevOps Engineer",
+   "team": "Platform",
+   "department": "Engineering",
+   "managerId": "E10005",
+   "type": "internal",
+   "email": "rafael.silva@aegis.example",
+   "location": "Lisbon",
+   "status": "active",
+   "startDaysAgo": 1266,
+   "groups": []
+  },
+  {
+   "id": "E10046",
+   "name": "Péter Takács",
+   "title": "Senior .NET Developer",
+   "team": "Identity & Access",
+   "department": "Engineering",
+   "managerId": "E10012",
+   "type": "internal",
+   "email": "peter.takacs@aegis.example",
+   "location": "Budapest",
+   "status": "active",
+   "startDaysAgo": 2183,
+   "groups": []
+  },
+  {
+   "id": "E10047",
+   "name": "Gabriella Horváth",
+   "title": "QA Engineer",
+   "team": "Identity & Access",
+   "department": "Engineering",
+   "managerId": "E10012",
+   "type": "internal",
+   "email": "gabriella.horvath@aegis.example",
+   "location": "Budapest",
+   "status": "active",
+   "startDaysAgo": 1246,
+   "groups": []
+  },
+  {
+   "id": "E10048",
+   "name": "Réka Horváth",
+   "title": "Senior .NET Developer",
+   "team": "Identity & Access",
+   "department": "Engineering",
+   "managerId": "E10012",
+   "type": "internal",
+   "email": "reka.horvath@aegis.example",
+   "location": "Budapest",
+   "status": "active",
+   "startDaysAgo": 2477,
+   "groups": []
+  },
+  {
+   "id": "E10049",
+   "name": "István Oláh",
+   "title": "QA Engineer",
+   "team": "Identity & Access",
+   "department": "Engineering",
+   "managerId": "E10012",
+   "type": "internal",
+   "email": "istvan.olah@aegis.example",
+   "location": "Budapest",
+   "status": "active",
+   "startDaysAgo": 2673,
+   "groups": []
+  },
+  {
+   "id": "E10050",
+   "name": "Sándor Simon",
+   "title": "IAM Engineer",
+   "team": "Identity & Access",
+   "department": "Engineering",
+   "managerId": "E10012",
+   "type": "internal",
+   "email": "sandor.simon@aegis.example",
+   "location": "Debrecen",
+   "status": "active",
+   "startDaysAgo": 1840,
+   "groups": []
+  },
+  {
+   "id": "E10051",
+   "name": "Tiago Santos",
+   "title": "Test Automation Engineer",
+   "team": "Web Applications",
+   "department": "Engineering",
+   "managerId": "E10013",
+   "type": "internal",
+   "email": "tiago.santos@aegis.example",
+   "location": "Lisbon",
+   "status": "active",
+   "startDaysAgo": 458,
+   "groups": []
+  },
+  {
+   "id": "E10052",
+   "name": "Andrei Ionescu",
+   "title": "Frontend Developer",
+   "team": "Web Applications",
+   "department": "Engineering",
+   "managerId": "E10013",
+   "type": "internal",
+   "email": "andrei.ionescu@aegis.example",
+   "location": "Budapest",
+   "status": "active",
+   "startDaysAgo": 670,
+   "groups": []
+  },
+  {
+   "id": "E10053",
+   "name": "Réka Rácz",
+   "title": "Test Automation Engineer",
+   "team": "Web Applications",
+   "department": "Engineering",
+   "managerId": "E10013",
+   "type": "internal",
+   "email": "reka.racz@aegis.example",
+   "location": "Budapest",
+   "status": "active",
+   "startDaysAgo": 1803,
+   "groups": []
+  },
+  {
+   "id": "E10054",
+   "name": "Katalin Horváth",
+   "title": "UX Designer",
+   "team": "Web Applications",
+   "department": "Engineering",
+   "managerId": "E10013",
+   "type": "internal",
+   "email": "katalin.horvath@aegis.example",
+   "location": "Budapest",
+   "status": "active",
+   "startDaysAgo": 1191,
+   "groups": []
+  },
+  {
+   "id": "E10055",
+   "name": "Lukas Gruber",
+   "title": "Full-stack Developer",
+   "team": "Web Applications",
+   "department": "Engineering",
+   "managerId": "E10013",
+   "type": "internal",
+   "email": "lukas.gruber@aegis.example",
+   "location": "Berlin",
+   "status": "active",
+   "startDaysAgo": 1634,
+   "groups": []
+  },
+  {
+   "id": "E10056",
+   "name": "Nóra Rácz",
+   "title": "Data Engineer",
+   "team": "Data Engineering",
+   "department": "Engineering",
+   "managerId": "E10014",
+   "type": "internal",
+   "email": "nora.racz@aegis.example",
+   "location": "Budapest",
+   "status": "active",
+   "startDaysAgo": 2029,
+   "groups": []
+  },
+  {
+   "id": "E10057",
+   "name": "Sándor Juhász",
+   "title": "BI Developer",
+   "team": "Data Engineering",
+   "department": "Engineering",
+   "managerId": "E10014",
+   "type": "internal",
+   "email": "sandor.juhasz@aegis.example",
+   "location": "Budapest",
+   "status": "active",
+   "startDaysAgo": 649,
+   "groups": []
+  },
+  {
+   "id": "E10058",
+   "name": "Tímea Tóth",
+   "title": "BI Developer",
+   "team": "Data Engineering",
+   "department": "Engineering",
+   "managerId": "E10014",
+   "type": "internal",
+   "email": "timea.toth@aegis.example",
+   "location": "Debrecen",
+   "status": "active",
+   "startDaysAgo": 1221,
+   "groups": []
+  },
+  {
+   "id": "E10059",
+   "name": "Gabriella Tóth",
+   "title": "Security Engineer",
+   "team": "Security Operations",
+   "department": "Information Security",
+   "managerId": "E10006",
+   "type": "internal",
+   "email": "gabriella.toth@aegis.example",
+   "location": "Budapest",
+   "status": "active",
+   "startDaysAgo": 818,
+   "groups": [
+    "security-officers"
+   ]
+  },
+  {
+   "id": "E10060",
+   "name": "Tímea Rácz",
+   "title": "Security Analyst",
+   "team": "Security Operations",
+   "department": "Information Security",
+   "managerId": "E10006",
+   "type": "internal",
+   "email": "timea.racz@aegis.example",
+   "location": "Budapest",
+   "status": "active",
+   "startDaysAgo": 2644,
+   "groups": [
+    "security-officers"
+   ]
+  },
+  {
+   "id": "E10061",
+   "name": "Lena Müller",
+   "title": "Security Engineer",
+   "team": "Security Operations",
+   "department": "Information Security",
+   "managerId": "E10006",
+   "type": "internal",
+   "email": "lena.muller@aegis.example",
+   "location": "Berlin",
+   "status": "active",
+   "startDaysAgo": 1916,
+   "groups": [
+    "security-officers"
+   ]
+  },
+  {
+   "id": "E10062",
+   "name": "Arjun Sharma",
+   "title": "IT Support Specialist",
+   "team": "Service Desk",
+   "department": "IT Services",
+   "managerId": "E10007",
+   "type": "internal",
+   "email": "arjun.sharma@aegis.example",
+   "location": "Remote",
+   "status": "active",
+   "startDaysAgo": 277,
+   "groups": [
+    "app-admins"
+   ]
+  },
+  {
+   "id": "E10063",
+   "name": "Ferenc Molnár",
+   "title": "Service Desk Analyst",
+   "team": "Service Desk",
+   "department": "IT Services",
+   "managerId": "E10007",
+   "type": "internal",
+   "email": "ferenc.molnar@aegis.example",
+   "location": "Budapest",
+   "status": "active",
+   "startDaysAgo": 2523,
+   "groups": []
+  },
+  {
+   "id": "E10064",
+   "name": "Tímea Simon",
+   "title": "Service Desk Analyst",
+   "team": "Service Desk",
+   "department": "IT Services",
+   "managerId": "E10007",
+   "type": "internal",
+   "email": "timea.simon@aegis.example",
+   "location": "Budapest",
+   "status": "active",
+   "startDaysAgo": 1089,
+   "groups": []
+  },
+  {
+   "id": "E10065",
+   "name": "Zsófia Papp",
+   "title": "Endpoint Engineer",
+   "team": "Workplace IT",
+   "department": "IT Services",
+   "managerId": "E10015",
+   "type": "internal",
+   "email": "zsofia.papp@aegis.example",
+   "location": "Debrecen",
+   "status": "active",
+   "startDaysAgo": 726,
+   "groups": []
+  },
+  {
+   "id": "E10066",
+   "name": "Viktor Kiss",
+   "title": "Endpoint Engineer",
+   "team": "Workplace IT",
+   "department": "IT Services",
+   "managerId": "E10015",
+   "type": "internal",
+   "email": "viktor.kiss@aegis.example",
+   "location": "Budapest",
+   "status": "active",
+   "startDaysAgo": 1203,
+   "groups": []
+  },
+  {
+   "id": "E10067",
+   "name": "Rafael Santos",
+   "title": "Endpoint Engineer",
+   "team": "Workplace IT",
+   "department": "IT Services",
+   "managerId": "E10015",
+   "type": "internal",
+   "email": "rafael.santos@aegis.example",
+   "location": "Lisbon",
+   "status": "active",
+   "startDaysAgo": 816,
+   "groups": []
+  },
+  {
+   "id": "X10068",
+   "name": "Márton Kovács",
+   "title": "Contract Frontend Developer",
+   "team": "Web Applications",
+   "department": "Engineering",
+   "managerId": "E10013",
+   "type": "external",
+   "email": "marton.kovacs@partner.aegis.example",
+   "location": "Budapest",
+   "status": "active",
+   "startDaysAgo": 128,
+   "groups": []
+  },
+  {
+   "id": "X10069",
+   "name": "Hanna Horváth",
+   "title": "Cloud Consultant",
+   "team": "Platform",
+   "department": "Engineering",
+   "managerId": "E10005",
+   "type": "external",
+   "email": "hanna.horvath@partner.aegis.example",
+   "location": "Budapest",
+   "status": "active",
+   "startDaysAgo": 114,
+   "groups": []
+  },
+  {
+   "id": "X10070",
+   "name": "Péter Fekete",
+   "title": "Data Consultant",
+   "team": "Data Engineering",
+   "department": "Engineering",
+   "managerId": "E10014",
+   "type": "external",
+   "email": "peter.fekete@partner.aegis.example",
+   "location": "Debrecen",
+   "status": "active",
+   "startDaysAgo": 236,
+   "groups": []
+  },
+  {
+   "id": "X10071",
+   "name": "Jonas Wagner",
+   "title": "Service Desk Agent",
+   "team": "Service Desk",
+   "department": "IT Services",
+   "managerId": "E10007",
+   "type": "external",
+   "email": "jonas.wagner@partner.aegis.example",
+   "location": "Berlin",
+   "status": "active",
+   "startDaysAgo": 171,
+   "groups": []
+  },
+  {
+   "id": "E10072",
+   "name": "Lukas Huber",
+   "title": "Junior .NET Developer",
+   "team": "Identity & Access",
+   "department": "Engineering",
+   "managerId": "E10012",
+   "type": "internal",
+   "email": "lukas.huber@aegis.example",
+   "location": "Vienna",
+   "status": "preboarding",
+   "startDaysAgo": -10,
+   "groups": []
+  },
+  {
+   "id": "E10073",
+   "name": "Orsolya Simon",
+   "title": "Sales Analyst",
+   "team": "Sales Analytics",
+   "department": "Sales",
+   "managerId": "E10010",
+   "type": "internal",
+   "email": "orsolya.simon@aegis.example",
+   "location": "Budapest",
+   "status": "preboarding",
+   "startDaysAgo": -21,
+   "groups": []
+  }
+ ],
+ "applications": [
+  {
+   "code": "CRM",
+   "name": "Customer CRM",
+   "description": "Accounts, opportunities and customer contacts.",
+   "ownerId": "E10004",
+   "provisioning": "ldap-group",
+   "requiredCourse": "DP-101",
+   "roles": [
+    {
+     "name": "Reader",
+     "description": "Read accounts and contacts",
+     "privileged": false,
+     "validityDays": 365,
+     "risk": "low",
+     "group": "crm-readers"
+    },
+    {
+     "name": "Sales user",
+     "description": "Manage own accounts and opportunities",
+     "privileged": false,
+     "validityDays": 365,
+     "risk": "medium",
+     "group": "crm-sales"
+    },
+    {
+     "name": "Administrator",
+     "description": "Configuration, users, data import",
+     "privileged": true,
+     "validityDays": 90,
+     "risk": "high",
+     "group": "crm-admins"
+    }
+   ]
+  },
+  {
+   "code": "ERP",
+   "name": "Finance ERP",
+   "description": "General ledger, invoices, payments.",
+   "ownerId": "E10003",
+   "provisioning": "manual",
+   "requiredCourse": "FIN-210",
+   "roles": [
+    {
+     "name": "Invoice clerk",
+     "description": "Record incoming invoices",
+     "privileged": false,
+     "validityDays": 365,
+     "risk": "medium",
+     "group": null
+    },
+    {
+     "name": "Payment approver",
+     "description": "Release payments (four eyes)",
+     "privileged": true,
+     "validityDays": 90,
+     "risk": "high",
+     "group": null
+    },
+    {
+     "name": "Reporting",
+     "description": "Financial reports, read only",
+     "privileged": false,
+     "validityDays": 365,
+     "risk": "low",
+     "group": null
+    }
+   ]
+  },
+  {
+   "code": "HRP",
+   "name": "HR Portal",
+   "description": "Personnel files, contracts, payroll data.",
+   "ownerId": "E10002",
+   "provisioning": "api",
+   "requiredCourse": "DP-101",
+   "roles": [
+    {
+     "name": "HR specialist",
+     "description": "Personnel records of assigned units",
+     "privileged": false,
+     "validityDays": 365,
+     "risk": "high",
+     "group": null
+    },
+    {
+     "name": "Payroll",
+     "description": "Salary data",
+     "privileged": true,
+     "validityDays": 180,
+     "risk": "high",
+     "group": null
+    }
+   ]
+  },
+  {
+   "code": "GIT",
+   "name": "Source code hosting",
+   "description": "Repositories, pull requests, CI pipelines.",
+   "ownerId": "E10005",
+   "provisioning": "ldap-group",
+   "requiredCourse": null,
+   "roles": [
+    {
+     "name": "Developer",
+     "description": "Push to team repositories",
+     "privileged": false,
+     "validityDays": 365,
+     "risk": "low",
+     "group": "git-developers"
+    },
+    {
+     "name": "Maintainer",
+     "description": "Merge to protected branches, manage pipelines",
+     "privileged": false,
+     "validityDays": 365,
+     "risk": "medium",
+     "group": "git-maintainers"
+    },
+    {
+     "name": "Organisation owner",
+     "description": "Full administrative rights",
+     "privileged": true,
+     "validityDays": 30,
+     "risk": "high",
+     "group": "git-owners"
+    }
+   ]
+  },
+  {
+   "code": "CLD",
+   "name": "Cloud subscription",
+   "description": "Production and test cloud resources.",
+   "ownerId": "E10005",
+   "provisioning": "api",
+   "requiredCourse": "PRIV-300",
+   "roles": [
+    {
+     "name": "Reader",
+     "description": "View resources and logs",
+     "privileged": false,
+     "validityDays": 365,
+     "risk": "low",
+     "group": null
+    },
+    {
+     "name": "Contributor (test)",
+     "description": "Change test resources",
+     "privileged": false,
+     "validityDays": 180,
+     "risk": "medium",
+     "group": null
+    },
+    {
+     "name": "Owner (production)",
+     "description": "Change production, assign roles",
+     "privileged": true,
+     "validityDays": 30,
+     "risk": "high",
+     "group": null
+    }
+   ]
+  },
+  {
+   "code": "DWH",
+   "name": "Data warehouse",
+   "description": "Company reporting and analytics.",
+   "ownerId": "E10014",
+   "provisioning": "ldap-group",
+   "requiredCourse": "DP-101",
+   "roles": [
+    {
+     "name": "Analyst",
+     "description": "Query curated data marts",
+     "privileged": false,
+     "validityDays": 365,
+     "risk": "low",
+     "group": "dwh-analysts"
+    },
+    {
+     "name": "Engineer",
+     "description": "Build pipelines, raw zone access",
+     "privileged": false,
+     "validityDays": 365,
+     "risk": "medium",
+     "group": "dwh-engineers"
+    }
+   ]
+  },
+  {
+   "code": "VPN",
+   "name": "Remote access VPN",
+   "description": "Access to the internal network from outside.",
+   "ownerId": "E10007",
+   "provisioning": "ldap-group",
+   "requiredCourse": "IS-101",
+   "roles": [
+    {
+     "name": "Standard",
+     "description": "Office network",
+     "privileged": false,
+     "validityDays": 365,
+     "risk": "low",
+     "group": "vpn-users"
+    },
+    {
+     "name": "Admin network",
+     "description": "Management network of servers",
+     "privileged": true,
+     "validityDays": 30,
+     "risk": "high",
+     "group": "vpn-admins"
+    }
+   ]
+  },
+  {
+   "code": "ITSM",
+   "name": "IT service management",
+   "description": "Tickets, changes and the asset register.",
+   "ownerId": "E10007",
+   "provisioning": "manual",
+   "requiredCourse": null,
+   "roles": [
+    {
+     "name": "Agent",
+     "description": "Work on tickets",
+     "privileged": false,
+     "validityDays": 365,
+     "risk": "low",
+     "group": null
+    },
+    {
+     "name": "Change manager",
+     "description": "Approve changes",
+     "privileged": false,
+     "validityDays": 365,
+     "risk": "medium",
+     "group": null
+    }
+   ]
+  }
+ ],
+ "courses": [
+  {
+   "code": "DP-101",
+   "title": "Data protection essentials (GDPR)",
+   "mandatory": true,
+   "validityMonths": 12
+  },
+  {
+   "code": "IS-101",
+   "title": "Information security awareness",
+   "mandatory": true,
+   "validityMonths": 12
+  },
+  {
+   "code": "COC-100",
+   "title": "Code of conduct",
+   "mandatory": true,
+   "validityMonths": 24
+  },
+  {
+   "code": "FIN-210",
+   "title": "Financial controls for ERP users",
+   "mandatory": false,
+   "validityMonths": 12
+  },
+  {
+   "code": "PRIV-300",
+   "title": "Privileged access handling",
+   "mandatory": false,
+   "validityMonths": 6
+  },
+  {
+   "code": "ONB-001",
+   "title": "Welcome to the company",
+   "mandatory": false,
+   "validityMonths": null
+  }
+ ],
+ "completions": [
+  {
+   "employeeId": "E10001",
+   "course": "IS-101",
+   "completedDaysAgo": 222
+  },
+  {
+   "employeeId": "E10001",
+   "course": "COC-100",
+   "completedDaysAgo": 310
+  },
+  {
+   "employeeId": "E10002",
+   "course": "DP-101",
+   "completedDaysAgo": 33
+  },
+  {
+   "employeeId": "E10002",
+   "course": "IS-101",
+   "completedDaysAgo": 92
+  },
+  {
+   "employeeId": "E10002",
+   "course": "COC-100",
+   "completedDaysAgo": 80
+  },
+  {
+   "employeeId": "E10003",
+   "course": "DP-101",
+   "completedDaysAgo": 242
+  },
+  {
+   "employeeId": "E10003",
+   "course": "IS-101",
+   "completedDaysAgo": 248
+  },
+  {
+   "employeeId": "E10003",
+   "course": "COC-100",
+   "completedDaysAgo": 178
+  },
+  {
+   "employeeId": "E10004",
+   "course": "DP-101",
+   "completedDaysAgo": 147
+  },
+  {
+   "employeeId": "E10004",
+   "course": "COC-100",
+   "completedDaysAgo": 137
+  },
+  {
+   "employeeId": "E10005",
+   "course": "DP-101",
+   "completedDaysAgo": 72
+  },
+  {
+   "employeeId": "E10005",
+   "course": "IS-101",
+   "completedDaysAgo": 248
+  },
+  {
+   "employeeId": "E10005",
+   "course": "COC-100",
+   "completedDaysAgo": 304
+  },
+  {
+   "employeeId": "E10006",
+   "course": "COC-100",
+   "completedDaysAgo": 38
+  },
+  {
+   "employeeId": "E10007",
+   "course": "COC-100",
+   "completedDaysAgo": 132
+  },
+  {
+   "employeeId": "E10008",
+   "course": "IS-101",
+   "completedDaysAgo": 249
+  },
+  {
+   "employeeId": "E10008",
+   "course": "COC-100",
+   "completedDaysAgo": 313
+  },
+  {
+   "employeeId": "E10009",
+   "course": "DP-101",
+   "completedDaysAgo": 219
+  },
+  {
+   "employeeId": "E10009",
+   "course": "IS-101",
+   "completedDaysAgo": 56
+  },
+  {
+   "employeeId": "E10009",
+   "course": "COC-100",
+   "completedDaysAgo": 40
+  },
+  {
+   "employeeId": "E10010",
+   "course": "IS-101",
+   "completedDaysAgo": 179
+  },
+  {
+   "employeeId": "E10012",
+   "course": "COC-100",
+   "completedDaysAgo": 302
+  },
+  {
+   "employeeId": "E10013",
+   "course": "DP-101",
+   "completedDaysAgo": 228
+  },
+  {
+   "employeeId": "E10013",
+   "course": "IS-101",
+   "completedDaysAgo": 272
+  },
+  {
+   "employeeId": "E10013",
+   "course": "COC-100",
+   "completedDaysAgo": 307
+  },
+  {
+   "employeeId": "E10014",
+   "course": "DP-101",
+   "completedDaysAgo": 290
+  },
+  {
+   "employeeId": "E10015",
+   "course": "DP-101",
+   "completedDaysAgo": 232
+  },
+  {
+   "employeeId": "E10015",
+   "course": "IS-101",
+   "completedDaysAgo": 272
+  },
+  {
+   "employeeId": "E10015",
+   "course": "COC-100",
+   "completedDaysAgo": 84
+  },
+  {
+   "employeeId": "E10016",
+   "course": "DP-101",
+   "completedDaysAgo": 25
+  },
+  {
+   "employeeId": "E10016",
+   "course": "COC-100",
+   "completedDaysAgo": 236
+  },
+  {
+   "employeeId": "E10017",
+   "course": "DP-101",
+   "completedDaysAgo": 116
+  },
+  {
+   "employeeId": "E10017",
+   "course": "IS-101",
+   "completedDaysAgo": 242
+  },
+  {
+   "employeeId": "E10018",
+   "course": "IS-101",
+   "completedDaysAgo": 324
+  },
+  {
+   "employeeId": "E10018",
+   "course": "COC-100",
+   "completedDaysAgo": 18
+  },
+  {
+   "employeeId": "E10019",
+   "course": "DP-101",
+   "completedDaysAgo": 257
+  },
+  {
+   "employeeId": "E10019",
+   "course": "IS-101",
+   "completedDaysAgo": 93
+  },
+  {
+   "employeeId": "E10020",
+   "course": "DP-101",
+   "completedDaysAgo": 175
+  },
+  {
+   "employeeId": "E10020",
+   "course": "IS-101",
+   "completedDaysAgo": 323
+  },
+  {
+   "employeeId": "E10020",
+   "course": "COC-100",
+   "completedDaysAgo": 113
+  },
+  {
+   "employeeId": "E10021",
+   "course": "DP-101",
+   "completedDaysAgo": 21
+  },
+  {
+   "employeeId": "E10021",
+   "course": "IS-101",
+   "completedDaysAgo": 79
+  },
+  {
+   "employeeId": "E10022",
+   "course": "DP-101",
+   "completedDaysAgo": 260
+  },
+  {
+   "employeeId": "E10022",
+   "course": "IS-101",
+   "completedDaysAgo": 275
+  },
+  {
+   "employeeId": "E10023",
+   "course": "DP-101",
+   "completedDaysAgo": 300
+  },
+  {
+   "employeeId": "E10024",
+   "course": "DP-101",
+   "completedDaysAgo": 119
+  },
+  {
+   "employeeId": "E10024",
+   "course": "IS-101",
+   "completedDaysAgo": 178
+  },
+  {
+   "employeeId": "E10024",
+   "course": "COC-100",
+   "completedDaysAgo": 185
+  },
+  {
+   "employeeId": "E10025",
+   "course": "DP-101",
+   "completedDaysAgo": 164
+  },
+  {
+   "employeeId": "E10025",
+   "course": "IS-101",
+   "completedDaysAgo": 126
+  },
+  {
+   "employeeId": "E10025",
+   "course": "COC-100",
+   "completedDaysAgo": 252
+  },
+  {
+   "employeeId": "E10026",
+   "course": "DP-101",
+   "completedDaysAgo": 20
+  },
+  {
+   "employeeId": "E10026",
+   "course": "IS-101",
+   "completedDaysAgo": 147
+  },
+  {
+   "employeeId": "E10026",
+   "course": "COC-100",
+   "completedDaysAgo": 222
+  },
+  {
+   "employeeId": "E10027",
+   "course": "IS-101",
+   "completedDaysAgo": 240
+  },
+  {
+   "employeeId": "E10027",
+   "course": "COC-100",
+   "completedDaysAgo": 279
+  },
+  {
+   "employeeId": "E10028",
+   "course": "DP-101",
+   "completedDaysAgo": 47
+  },
+  {
+   "employeeId": "E10028",
+   "course": "IS-101",
+   "completedDaysAgo": 80
+  },
+  {
+   "employeeId": "E10029",
+   "course": "DP-101",
+   "completedDaysAgo": 215
+  },
+  {
+   "employeeId": "E10029",
+   "course": "IS-101",
+   "completedDaysAgo": 49
+  },
+  {
+   "employeeId": "E10030",
+   "course": "DP-101",
+   "completedDaysAgo": 184
+  },
+  {
+   "employeeId": "E10031",
+   "course": "DP-101",
+   "completedDaysAgo": 114
+  },
+  {
+   "employeeId": "E10031",
+   "course": "IS-101",
+   "completedDaysAgo": 284
+  },
+  {
+   "employeeId": "E10031",
+   "course": "COC-100",
+   "completedDaysAgo": 88
+  },
+  {
+   "employeeId": "E10032",
+   "course": "IS-101",
+   "completedDaysAgo": 39
+  },
+  {
+   "employeeId": "E10032",
+   "course": "COC-100",
+   "completedDaysAgo": 313
+  },
+  {
+   "employeeId": "E10033",
+   "course": "DP-101",
+   "completedDaysAgo": 215
+  },
+  {
+   "employeeId": "E10033",
+   "course": "IS-101",
+   "completedDaysAgo": 111
+  },
+  {
+   "employeeId": "E10033",
+   "course": "COC-100",
+   "completedDaysAgo": 129
+  },
+  {
+   "employeeId": "E10034",
+   "course": "DP-101",
+   "completedDaysAgo": 56
+  },
+  {
+   "employeeId": "E10034",
+   "course": "IS-101",
+   "completedDaysAgo": 237
+  },
+  {
+   "employeeId": "E10034",
+   "course": "COC-100",
+   "completedDaysAgo": 191
+  },
+  {
+   "employeeId": "E10035",
+   "course": "DP-101",
+   "completedDaysAgo": 134
+  },
+  {
+   "employeeId": "E10035",
+   "course": "IS-101",
+   "completedDaysAgo": 171
+  },
+  {
+   "employeeId": "E10035",
+   "course": "COC-100",
+   "completedDaysAgo": 167
+  },
+  {
+   "employeeId": "E10036",
+   "course": "DP-101",
+   "completedDaysAgo": 232
+  },
+  {
+   "employeeId": "E10036",
+   "course": "IS-101",
+   "completedDaysAgo": 273
+  },
+  {
+   "employeeId": "E10036",
+   "course": "COC-100",
+   "completedDaysAgo": 206
+  },
+  {
+   "employeeId": "E10037",
+   "course": "DP-101",
+   "completedDaysAgo": 197
+  },
+  {
+   "employeeId": "E10037",
+   "course": "IS-101",
+   "completedDaysAgo": 115
+  },
+  {
+   "employeeId": "E10037",
+   "course": "COC-100",
+   "completedDaysAgo": 180
+  },
+  {
+   "employeeId": "E10038",
+   "course": "DP-101",
+   "completedDaysAgo": 33
+  },
+  {
+   "employeeId": "E10038",
+   "course": "IS-101",
+   "completedDaysAgo": 217
+  },
+  {
+   "employeeId": "E10039",
+   "course": "DP-101",
+   "completedDaysAgo": 166
+  },
+  {
+   "employeeId": "E10039",
+   "course": "IS-101",
+   "completedDaysAgo": 116
+  },
+  {
+   "employeeId": "E10039",
+   "course": "COC-100",
+   "completedDaysAgo": 317
+  },
+  {
+   "employeeId": "E10040",
+   "course": "DP-101",
+   "completedDaysAgo": 151
+  },
+  {
+   "employeeId": "E10040",
+   "course": "IS-101",
+   "completedDaysAgo": 314
+  },
+  {
+   "employeeId": "E10040",
+   "course": "COC-100",
+   "completedDaysAgo": 46
+  },
+  {
+   "employeeId": "E10041",
+   "course": "DP-101",
+   "completedDaysAgo": 153
+  },
+  {
+   "employeeId": "E10041",
+   "course": "COC-100",
+   "completedDaysAgo": 153
+  },
+  {
+   "employeeId": "E10042",
+   "course": "DP-101",
+   "completedDaysAgo": 81
+  },
+  {
+   "employeeId": "E10042",
+   "course": "IS-101",
+   "completedDaysAgo": 171
+  },
+  {
+   "employeeId": "E10042",
+   "course": "COC-100",
+   "completedDaysAgo": 280
+  },
+  {
+   "employeeId": "E10043",
+   "course": "DP-101",
+   "completedDaysAgo": 93
+  },
+  {
+   "employeeId": "E10043",
+   "course": "IS-101",
+   "completedDaysAgo": 190
+  },
+  {
+   "employeeId": "E10043",
+   "course": "COC-100",
+   "completedDaysAgo": 132
+  },
+  {
+   "employeeId": "E10044",
+   "course": "DP-101",
+   "completedDaysAgo": 29
+  },
+  {
+   "employeeId": "E10044",
+   "course": "IS-101",
+   "completedDaysAgo": 108
+  },
+  {
+   "employeeId": "E10044",
+   "course": "COC-100",
+   "completedDaysAgo": 273
+  },
+  {
+   "employeeId": "E10045",
+   "course": "DP-101",
+   "completedDaysAgo": 218
+  },
+  {
+   "employeeId": "E10045",
+   "course": "IS-101",
+   "completedDaysAgo": 46
+  },
+  {
+   "employeeId": "E10045",
+   "course": "COC-100",
+   "completedDaysAgo": 229
+  },
+  {
+   "employeeId": "E10046",
+   "course": "IS-101",
+   "completedDaysAgo": 43
+  },
+  {
+   "employeeId": "E10046",
+   "course": "COC-100",
+   "completedDaysAgo": 97
+  },
+  {
+   "employeeId": "E10047",
+   "course": "DP-101",
+   "completedDaysAgo": 235
+  },
+  {
+   "employeeId": "E10047",
+   "course": "IS-101",
+   "completedDaysAgo": 323
+  },
+  {
+   "employeeId": "E10047",
+   "course": "COC-100",
+   "completedDaysAgo": 15
+  },
+  {
+   "employeeId": "E10048",
+   "course": "DP-101",
+   "completedDaysAgo": 121
+  },
+  {
+   "employeeId": "E10048",
+   "course": "IS-101",
+   "completedDaysAgo": 286
+  },
+  {
+   "employeeId": "E10048",
+   "course": "COC-100",
+   "completedDaysAgo": 231
+  },
+  {
+   "employeeId": "E10049",
+   "course": "IS-101",
+   "completedDaysAgo": 277
+  },
+  {
+   "employeeId": "E10050",
+   "course": "DP-101",
+   "completedDaysAgo": 182
+  },
+  {
+   "employeeId": "E10050",
+   "course": "IS-101",
+   "completedDaysAgo": 105
+  },
+  {
+   "employeeId": "E10050",
+   "course": "COC-100",
+   "completedDaysAgo": 190
+  },
+  {
+   "employeeId": "E10051",
+   "course": "DP-101",
+   "completedDaysAgo": 320
+  },
+  {
+   "employeeId": "E10051",
+   "course": "IS-101",
+   "completedDaysAgo": 298
+  },
+  {
+   "employeeId": "E10051",
+   "course": "COC-100",
+   "completedDaysAgo": 188
+  },
+  {
+   "employeeId": "E10052",
+   "course": "DP-101",
+   "completedDaysAgo": 263
+  },
+  {
+   "employeeId": "E10052",
+   "course": "IS-101",
+   "completedDaysAgo": 256
+  },
+  {
+   "employeeId": "E10052",
+   "course": "COC-100",
+   "completedDaysAgo": 274
+  },
+  {
+   "employeeId": "E10053",
+   "course": "DP-101",
+   "completedDaysAgo": 23
+  },
+  {
+   "employeeId": "E10053",
+   "course": "IS-101",
+   "completedDaysAgo": 313
+  },
+  {
+   "employeeId": "E10053",
+   "course": "COC-100",
+   "completedDaysAgo": 110
+  },
+  {
+   "employeeId": "E10054",
+   "course": "IS-101",
+   "completedDaysAgo": 123
+  },
+  {
+   "employeeId": "E10054",
+   "course": "COC-100",
+   "completedDaysAgo": 29
+  },
+  {
+   "employeeId": "E10055",
+   "course": "DP-101",
+   "completedDaysAgo": 65
+  },
+  {
+   "employeeId": "E10055",
+   "course": "IS-101",
+   "completedDaysAgo": 142
+  },
+  {
+   "employeeId": "E10055",
+   "course": "COC-100",
+   "completedDaysAgo": 248
+  },
+  {
+   "employeeId": "E10056",
+   "course": "DP-101",
+   "completedDaysAgo": 301
+  },
+  {
+   "employeeId": "E10056",
+   "course": "COC-100",
+   "completedDaysAgo": 154
+  },
+  {
+   "employeeId": "E10057",
+   "course": "DP-101",
+   "completedDaysAgo": 20
+  },
+  {
+   "employeeId": "E10057",
+   "course": "IS-101",
+   "completedDaysAgo": 131
+  },
+  {
+   "employeeId": "E10057",
+   "course": "COC-100",
+   "completedDaysAgo": 267
+  },
+  {
+   "employeeId": "E10058",
+   "course": "DP-101",
+   "completedDaysAgo": 229
+  },
+  {
+   "employeeId": "E10058",
+   "course": "IS-101",
+   "completedDaysAgo": 183
+  },
+  {
+   "employeeId": "E10058",
+   "course": "COC-100",
+   "completedDaysAgo": 186
+  },
+  {
+   "employeeId": "E10059",
+   "course": "DP-101",
+   "completedDaysAgo": 241
+  },
+  {
+   "employeeId": "E10059",
+   "course": "COC-100",
+   "completedDaysAgo": 170
+  },
+  {
+   "employeeId": "E10060",
+   "course": "DP-101",
+   "completedDaysAgo": 152
+  },
+  {
+   "employeeId": "E10060",
+   "course": "IS-101",
+   "completedDaysAgo": 322
+  },
+  {
+   "employeeId": "E10060",
+   "course": "COC-100",
+   "completedDaysAgo": 132
+  },
+  {
+   "employeeId": "E10061",
+   "course": "DP-101",
+   "completedDaysAgo": 130
+  },
+  {
+   "employeeId": "E10061",
+   "course": "IS-101",
+   "completedDaysAgo": 218
+  },
+  {
+   "employeeId": "E10061",
+   "course": "COC-100",
+   "completedDaysAgo": 242
+  },
+  {
+   "employeeId": "E10062",
+   "course": "DP-101",
+   "completedDaysAgo": 27
+  },
+  {
+   "employeeId": "E10062",
+   "course": "IS-101",
+   "completedDaysAgo": 106
+  },
+  {
+   "employeeId": "E10063",
+   "course": "COC-100",
+   "completedDaysAgo": 247
+  },
+  {
+   "employeeId": "E10064",
+   "course": "DP-101",
+   "completedDaysAgo": 69
+  },
+  {
+   "employeeId": "E10064",
+   "course": "COC-100",
+   "completedDaysAgo": 240
+  },
+  {
+   "employeeId": "E10065",
+   "course": "DP-101",
+   "completedDaysAgo": 250
+  },
+  {
+   "employeeId": "E10065",
+   "course": "COC-100",
+   "completedDaysAgo": 242
+  },
+  {
+   "employeeId": "E10066",
+   "course": "DP-101",
+   "completedDaysAgo": 299
+  },
+  {
+   "employeeId": "E10066",
+   "course": "IS-101",
+   "completedDaysAgo": 155
+  },
+  {
+   "employeeId": "E10067",
+   "course": "DP-101",
+   "completedDaysAgo": 103
+  },
+  {
+   "employeeId": "E10067",
+   "course": "IS-101",
+   "completedDaysAgo": 20
+  },
+  {
+   "employeeId": "X10068",
+   "course": "DP-101",
+   "completedDaysAgo": 122
+  },
+  {
+   "employeeId": "X10068",
+   "course": "IS-101",
+   "completedDaysAgo": 122
+  },
+  {
+   "employeeId": "X10068",
+   "course": "COC-100",
+   "completedDaysAgo": 122
+  },
+  {
+   "employeeId": "X10069",
+   "course": "DP-101",
+   "completedDaysAgo": 108
+  },
+  {
+   "employeeId": "X10069",
+   "course": "IS-101",
+   "completedDaysAgo": 108
+  },
+  {
+   "employeeId": "X10069",
+   "course": "COC-100",
+   "completedDaysAgo": 108
+  },
+  {
+   "employeeId": "X10070",
+   "course": "DP-101",
+   "completedDaysAgo": 230
+  },
+  {
+   "employeeId": "X10070",
+   "course": "IS-101",
+   "completedDaysAgo": 65
+  },
+  {
+   "employeeId": "X10070",
+   "course": "COC-100",
+   "completedDaysAgo": 145
+  },
+  {
+   "employeeId": "X10071",
+   "course": "IS-101",
+   "completedDaysAgo": 19
+  },
+  {
+   "employeeId": "X10071",
+   "course": "COC-100",
+   "completedDaysAgo": 165
+  },
+  {
+   "employeeId": "E10003",
+   "course": "FIN-210",
+   "completedDaysAgo": 158
+  },
+  {
+   "employeeId": "E10022",
+   "course": "FIN-210",
+   "completedDaysAgo": 53
+  },
+  {
+   "employeeId": "E10023",
+   "course": "FIN-210",
+   "completedDaysAgo": 67
+  },
+  {
+   "employeeId": "E10024",
+   "course": "FIN-210",
+   "completedDaysAgo": 114
+  },
+  {
+   "employeeId": "E10009",
+   "course": "FIN-210",
+   "completedDaysAgo": 105
+  },
+  {
+   "employeeId": "E10025",
+   "course": "FIN-210",
+   "completedDaysAgo": 170
+  },
+  {
+   "employeeId": "E10026",
+   "course": "FIN-210",
+   "completedDaysAgo": 145
+  },
+  {
+   "employeeId": "E10027",
+   "course": "FIN-210",
+   "completedDaysAgo": 107
+  },
+  {
+   "employeeId": "E10005",
+   "course": "PRIV-300",
+   "completedDaysAgo": 11
+  },
+  {
+   "employeeId": "E10042",
+   "course": "PRIV-300",
+   "completedDaysAgo": 17
+  },
+  {
+   "employeeId": "E10044",
+   "course": "PRIV-300",
+   "completedDaysAgo": 23
+  }
+ ],
+ "teamDefaults": {
+  "Sales Analytics": [
+   {
+    "appCode": "CRM",
+    "role": "Reader"
+   },
+   {
+    "appCode": "DWH",
+    "role": "Analyst"
+   }
+  ],
+  "Sales Central Europe": [
+   {
+    "appCode": "CRM",
+    "role": "Sales user"
+   }
+  ],
+  "Customer Success": [
+   {
+    "appCode": "CRM",
+    "role": "Reader"
+   },
+   {
+    "appCode": "ITSM",
+    "role": "Agent"
+   }
+  ],
+  "Platform": [
+   {
+    "appCode": "GIT",
+    "role": "Developer"
+   },
+   {
+    "appCode": "CLD",
+    "role": "Reader"
+   }
+  ],
+  "Web Applications": [
+   {
+    "appCode": "GIT",
+    "role": "Developer"
+   }
+  ],
+  "Data Engineering": [
+   {
+    "appCode": "DWH",
+    "role": "Engineer"
+   },
+   {
+    "appCode": "GIT",
+    "role": "Developer"
+   }
+  ],
+  "Identity & Access": [
+   {
+    "appCode": "GIT",
+    "role": "Developer"
+   },
+   {
+    "appCode": "ITSM",
+    "role": "Agent"
+   }
+  ],
+  "Accounting": [
+   {
+    "appCode": "ERP",
+    "role": "Invoice clerk"
+   }
+  ],
+  "Controlling": [
+   {
+    "appCode": "ERP",
+    "role": "Reporting"
+   },
+   {
+    "appCode": "DWH",
+    "role": "Analyst"
+   }
+  ],
+  "Service Desk": [
+   {
+    "appCode": "ITSM",
+    "role": "Agent"
+   }
+  ],
+  "Workplace IT": [
+   {
+    "appCode": "ITSM",
+    "role": "Agent"
+   }
+  ],
+  "HR Operations": [
+   {
+    "appCode": "HRP",
+    "role": "HR specialist"
+   }
+  ],
+  "Talent Acquisition": [
+   {
+    "appCode": "HRP",
+    "role": "HR specialist"
+   }
+  ],
+  "Security Operations": [
+   {
+    "appCode": "ITSM",
+    "role": "Agent"
+   },
+   {
+    "appCode": "VPN",
+    "role": "Standard"
+   }
+  ],
+  "Leadership": [
+   {
+    "appCode": "DWH",
+    "role": "Analyst"
+   }
+  ]
+ },
+ "grants": [
+  {
+   "employeeId": "E10001",
+   "appCode": "DWH",
+   "role": "Analyst",
+   "grantedDaysAgo": 300
+  },
+  {
+   "employeeId": "E10002",
+   "appCode": "HRP",
+   "role": "HR specialist",
+   "grantedDaysAgo": 300
+  },
+  {
+   "employeeId": "E10003",
+   "appCode": "ERP",
+   "role": "Invoice clerk",
+   "grantedDaysAgo": 300
+  },
+  {
+   "employeeId": "E10004",
+   "appCode": "CRM",
+   "role": "Sales user",
+   "grantedDaysAgo": 205
+  },
+  {
+   "employeeId": "E10005",
+   "appCode": "GIT",
+   "role": "Developer",
+   "grantedDaysAgo": 300
+  },
+  {
+   "employeeId": "E10005",
+   "appCode": "CLD",
+   "role": "Reader",
+   "grantedDaysAgo": 300
+  },
+  {
+   "employeeId": "E10006",
+   "appCode": "ITSM",
+   "role": "Agent",
+   "grantedDaysAgo": 300
+  },
+  {
+   "employeeId": "E10006",
+   "appCode": "VPN",
+   "role": "Standard",
+   "grantedDaysAgo": 300
+  },
+  {
+   "employeeId": "E10007",
+   "appCode": "ITSM",
+   "role": "Agent",
+   "grantedDaysAgo": 300
+  },
+  {
+   "employeeId": "E10008",
+   "appCode": "HRP",
+   "role": "HR specialist",
+   "grantedDaysAgo": 300
+  },
+  {
+   "employeeId": "E10009",
+   "appCode": "ERP",
+   "role": "Reporting",
+   "grantedDaysAgo": 300
+  },
+  {
+   "employeeId": "E10009",
+   "appCode": "DWH",
+   "role": "Analyst",
+   "grantedDaysAgo": 300
+  },
+  {
+   "employeeId": "E10010",
+   "appCode": "CRM",
+   "role": "Reader",
+   "grantedDaysAgo": 300
+  },
+  {
+   "employeeId": "E10010",
+   "appCode": "DWH",
+   "role": "Analyst",
+   "grantedDaysAgo": 300
+  },
+  {
+   "employeeId": "E10011",
+   "appCode": "CRM",
+   "role": "Reader",
+   "grantedDaysAgo": 300
+  },
+  {
+   "employeeId": "E10011",
+   "appCode": "ITSM",
+   "role": "Agent",
+   "grantedDaysAgo": 300
+  },
+  {
+   "employeeId": "E10012",
+   "appCode": "GIT",
+   "role": "Developer",
+   "grantedDaysAgo": 300
+  },
+  {
+   "employeeId": "E10012",
+   "appCode": "ITSM",
+   "role": "Agent",
+   "grantedDaysAgo": 300
+  },
+  {
+   "employeeId": "E10013",
+   "appCode": "GIT",
+   "role": "Developer",
+   "grantedDaysAgo": 300
+  },
+  {
+   "employeeId": "E10014",
+   "appCode": "DWH",
+   "role": "Engineer",
+   "grantedDaysAgo": 300
+  },
+  {
+   "employeeId": "E10014",
+   "appCode": "GIT",
+   "role": "Developer",
+   "grantedDaysAgo": 300
+  },
+  {
+   "employeeId": "E10015",
+   "appCode": "ITSM",
+   "role": "Agent",
+   "grantedDaysAgo": 300
+  },
+  {
+   "employeeId": "E10016",
+   "appCode": "HRP",
+   "role": "HR specialist",
+   "grantedDaysAgo": 300
+  },
+  {
+   "employeeId": "E10017",
+   "appCode": "HRP",
+   "role": "HR specialist",
+   "grantedDaysAgo": 300
+  },
+  {
+   "employeeId": "E10018",
+   "appCode": "HRP",
+   "role": "HR specialist",
+   "grantedDaysAgo": 300
+  },
+  {
+   "employeeId": "E10019",
+   "appCode": "HRP",
+   "role": "HR specialist",
+   "grantedDaysAgo": 300
+  },
+  {
+   "employeeId": "E10020",
+   "appCode": "HRP",
+   "role": "HR specialist",
+   "grantedDaysAgo": 300
+  },
+  {
+   "employeeId": "E10021",
+   "appCode": "HRP",
+   "role": "HR specialist",
+   "grantedDaysAgo": 300
+  },
+  {
+   "employeeId": "E10022",
+   "appCode": "ERP",
+   "role": "Invoice clerk",
+   "grantedDaysAgo": 300
+  },
+  {
+   "employeeId": "E10023",
+   "appCode": "ERP",
+   "role": "Invoice clerk",
+   "grantedDaysAgo": 300
+  },
+  {
+   "employeeId": "E10024",
+   "appCode": "ERP",
+   "role": "Invoice clerk",
+   "grantedDaysAgo": 300
+  },
+  {
+   "employeeId": "E10025",
+   "appCode": "ERP",
+   "role": "Reporting",
+   "grantedDaysAgo": 300
+  },
+  {
+   "employeeId": "E10025",
+   "appCode": "DWH",
+   "role": "Analyst",
+   "grantedDaysAgo": 300
+  },
+  {
+   "employeeId": "E10026",
+   "appCode": "ERP",
+   "role": "Reporting",
+   "grantedDaysAgo": 300
+  },
+  {
+   "employeeId": "E10026",
+   "appCode": "DWH",
+   "role": "Analyst",
+   "grantedDaysAgo": 300
+  },
+  {
+   "employeeId": "E10027",
+   "appCode": "ERP",
+   "role": "Reporting",
+   "grantedDaysAgo": 300
+  },
+  {
+   "employeeId": "E10027",
+   "appCode": "DWH",
+   "role": "Analyst",
+   "grantedDaysAgo": 300
+  },
+  {
+   "employeeId": "E10028",
+   "appCode": "CRM",
+   "role": "Sales user",
+   "grantedDaysAgo": 300
+  },
+  {
+   "employeeId": "E10029",
+   "appCode": "CRM",
+   "role": "Sales user",
+   "grantedDaysAgo": 300
+  },
+  {
+   "employeeId": "E10030",
+   "appCode": "CRM",
+   "role": "Sales user",
+   "grantedDaysAgo": 300
+  },
+  {
+   "employeeId": "E10031",
+   "appCode": "CRM",
+   "role": "Sales user",
+   "grantedDaysAgo": 300
+  },
+  {
+   "employeeId": "E10032",
+   "appCode": "CRM",
+   "role": "Sales user",
+   "grantedDaysAgo": 300
+  },
+  {
+   "employeeId": "E10033",
+   "appCode": "CRM",
+   "role": "Reader",
+   "grantedDaysAgo": 300
+  },
+  {
+   "employeeId": "E10033",
+   "appCode": "DWH",
+   "role": "Analyst",
+   "grantedDaysAgo": 300
+  },
+  {
+   "employeeId": "E10034",
+   "appCode": "CRM",
+   "role": "Reader",
+   "grantedDaysAgo": 300
+  },
+  {
+   "employeeId": "E10034",
+   "appCode": "DWH",
+   "role": "Analyst",
+   "grantedDaysAgo": 300
+  },
+  {
+   "employeeId": "E10035",
+   "appCode": "CRM",
+   "role": "Reader",
+   "grantedDaysAgo": 300
+  },
+  {
+   "employeeId": "E10035",
+   "appCode": "DWH",
+   "role": "Analyst",
+   "grantedDaysAgo": 300
+  },
+  {
+   "employeeId": "E10036",
+   "appCode": "CRM",
+   "role": "Reader",
+   "grantedDaysAgo": 300
+  },
+  {
+   "employeeId": "E10036",
+   "appCode": "DWH",
+   "role": "Analyst",
+   "grantedDaysAgo": 300
+  },
+  {
+   "employeeId": "E10037",
+   "appCode": "CRM",
+   "role": "Reader",
+   "grantedDaysAgo": 300
+  },
+  {
+   "employeeId": "E10037",
+   "appCode": "DWH",
+   "role": "Analyst",
+   "grantedDaysAgo": 300
+  },
+  {
+   "employeeId": "E10038",
+   "appCode": "CRM",
+   "role": "Reader",
+   "grantedDaysAgo": 300
+  },
+  {
+   "employeeId": "E10038",
+   "appCode": "ITSM",
+   "role": "Agent",
+   "grantedDaysAgo": 300
+  },
+  {
+   "employeeId": "E10039",
+   "appCode": "CRM",
+   "role": "Reader",
+   "grantedDaysAgo": 300
+  },
+  {
+   "employeeId": "E10039",
+   "appCode": "ITSM",
+   "role": "Agent",
+   "grantedDaysAgo": 300
+  },
+  {
+   "employeeId": "E10040",
+   "appCode": "CRM",
+   "role": "Reader",
+   "grantedDaysAgo": 300
+  },
+  {
+   "employeeId": "E10040",
+   "appCode": "ITSM",
+   "role": "Agent",
+   "grantedDaysAgo": 300
+  },
+  {
+   "employeeId": "E10041",
+   "appCode": "GIT",
+   "role": "Developer",
+   "grantedDaysAgo": 300
+  },
+  {
+   "employeeId": "E10041",
+   "appCode": "CLD",
+   "role": "Reader",
+   "grantedDaysAgo": 300
+  },
+  {
+   "employeeId": "E10042",
+   "appCode": "GIT",
+   "role": "Developer",
+   "grantedDaysAgo": 292
+  },
+  {
+   "employeeId": "E10042",
+   "appCode": "CLD",
+   "role": "Reader",
+   "grantedDaysAgo": 292
+  },
+  {
+   "employeeId": "E10043",
+   "appCode": "GIT",
+   "role": "Developer",
+   "grantedDaysAgo": 300
+  },
+  {
+   "employeeId": "E10043",
+   "appCode": "CLD",
+   "role": "Reader",
+   "grantedDaysAgo": 300
+  },
+  {
+   "employeeId": "E10044",
+   "appCode": "GIT",
+   "role": "Developer",
+   "grantedDaysAgo": 300
+  },
+  {
+   "employeeId": "E10044",
+   "appCode": "CLD",
+   "role": "Reader",
+   "grantedDaysAgo": 300
+  },
+  {
+   "employeeId": "E10045",
+   "appCode": "GIT",
+   "role": "Developer",
+   "grantedDaysAgo": 300
+  },
+  {
+   "employeeId": "E10045",
+   "appCode": "CLD",
+   "role": "Reader",
+   "grantedDaysAgo": 300
+  },
+  {
+   "employeeId": "E10046",
+   "appCode": "GIT",
+   "role": "Developer",
+   "grantedDaysAgo": 300
+  },
+  {
+   "employeeId": "E10046",
+   "appCode": "ITSM",
+   "role": "Agent",
+   "grantedDaysAgo": 300
+  },
+  {
+   "employeeId": "E10047",
+   "appCode": "GIT",
+   "role": "Developer",
+   "grantedDaysAgo": 300
+  },
+  {
+   "employeeId": "E10047",
+   "appCode": "ITSM",
+   "role": "Agent",
+   "grantedDaysAgo": 300
+  },
+  {
+   "employeeId": "E10048",
+   "appCode": "GIT",
+   "role": "Developer",
+   "grantedDaysAgo": 300
+  },
+  {
+   "employeeId": "E10048",
+   "appCode": "ITSM",
+   "role": "Agent",
+   "grantedDaysAgo": 300
+  },
+  {
+   "employeeId": "E10049",
+   "appCode": "GIT",
+   "role": "Developer",
+   "grantedDaysAgo": 300
+  },
+  {
+   "employeeId": "E10049",
+   "appCode": "ITSM",
+   "role": "Agent",
+   "grantedDaysAgo": 300
+  },
+  {
+   "employeeId": "E10050",
+   "appCode": "GIT",
+   "role": "Developer",
+   "grantedDaysAgo": 300
+  },
+  {
+   "employeeId": "E10050",
+   "appCode": "ITSM",
+   "role": "Agent",
+   "grantedDaysAgo": 300
+  },
+  {
+   "employeeId": "E10051",
+   "appCode": "GIT",
+   "role": "Developer",
+   "grantedDaysAgo": 300
+  },
+  {
+   "employeeId": "E10052",
+   "appCode": "GIT",
+   "role": "Developer",
+   "grantedDaysAgo": 300
+  },
+  {
+   "employeeId": "E10053",
+   "appCode": "GIT",
+   "role": "Developer",
+   "grantedDaysAgo": 300
+  },
+  {
+   "employeeId": "E10054",
+   "appCode": "GIT",
+   "role": "Developer",
+   "grantedDaysAgo": 300
+  },
+  {
+   "employeeId": "E10055",
+   "appCode": "GIT",
+   "role": "Developer",
+   "grantedDaysAgo": 300
+  },
+  {
+   "employeeId": "E10056",
+   "appCode": "DWH",
+   "role": "Engineer",
+   "grantedDaysAgo": 300
+  },
+  {
+   "employeeId": "E10056",
+   "appCode": "GIT",
+   "role": "Developer",
+   "grantedDaysAgo": 300
+  },
+  {
+   "employeeId": "E10057",
+   "appCode": "DWH",
+   "role": "Engineer",
+   "grantedDaysAgo": 300
+  },
+  {
+   "employeeId": "E10057",
+   "appCode": "GIT",
+   "role": "Developer",
+   "grantedDaysAgo": 300
+  },
+  {
+   "employeeId": "E10058",
+   "appCode": "DWH",
+   "role": "Engineer",
+   "grantedDaysAgo": 300
+  },
+  {
+   "employeeId": "E10058",
+   "appCode": "GIT",
+   "role": "Developer",
+   "grantedDaysAgo": 300
+  },
+  {
+   "employeeId": "E10059",
+   "appCode": "ITSM",
+   "role": "Agent",
+   "grantedDaysAgo": 300
+  },
+  {
+   "employeeId": "E10059",
+   "appCode": "VPN",
+   "role": "Standard",
+   "grantedDaysAgo": 300
+  },
+  {
+   "employeeId": "E10060",
+   "appCode": "ITSM",
+   "role": "Agent",
+   "grantedDaysAgo": 300
+  },
+  {
+   "employeeId": "E10060",
+   "appCode": "VPN",
+   "role": "Standard",
+   "grantedDaysAgo": 300
+  },
+  {
+   "employeeId": "E10061",
+   "appCode": "ITSM",
+   "role": "Agent",
+   "grantedDaysAgo": 300
+  },
+  {
+   "employeeId": "E10061",
+   "appCode": "VPN",
+   "role": "Standard",
+   "grantedDaysAgo": 300
+  },
+  {
+   "employeeId": "E10062",
+   "appCode": "ITSM",
+   "role": "Agent",
+   "grantedDaysAgo": 277
+  },
+  {
+   "employeeId": "E10063",
+   "appCode": "ITSM",
+   "role": "Agent",
+   "grantedDaysAgo": 300
+  },
+  {
+   "employeeId": "E10064",
+   "appCode": "ITSM",
+   "role": "Agent",
+   "grantedDaysAgo": 300
+  },
+  {
+   "employeeId": "E10065",
+   "appCode": "ITSM",
+   "role": "Agent",
+   "grantedDaysAgo": 300
+  },
+  {
+   "employeeId": "E10066",
+   "appCode": "ITSM",
+   "role": "Agent",
+   "grantedDaysAgo": 300
+  },
+  {
+   "employeeId": "E10067",
+   "appCode": "ITSM",
+   "role": "Agent",
+   "grantedDaysAgo": 300
+  },
+  {
+   "employeeId": "X10068",
+   "appCode": "GIT",
+   "role": "Developer",
+   "grantedDaysAgo": 128
+  },
+  {
+   "employeeId": "X10069",
+   "appCode": "GIT",
+   "role": "Developer",
+   "grantedDaysAgo": 114
+  },
+  {
+   "employeeId": "X10069",
+   "appCode": "CLD",
+   "role": "Reader",
+   "grantedDaysAgo": 114
+  },
+  {
+   "employeeId": "X10070",
+   "appCode": "DWH",
+   "role": "Engineer",
+   "grantedDaysAgo": 236
+  },
+  {
+   "employeeId": "X10070",
+   "appCode": "GIT",
+   "role": "Developer",
+   "grantedDaysAgo": 236
+  },
+  {
+   "employeeId": "X10071",
+   "appCode": "ITSM",
+   "role": "Agent",
+   "grantedDaysAgo": 171
+  }
+ ]
+}

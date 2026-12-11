@@ -1,0 +1,633 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<bpmn:definitions xmlns:bpmn="http://www.omg.org/spec/BPMN/20100524/MODEL" xmlns:bpmndi="http://www.omg.org/spec/BPMN/20100524/DI" xmlns:dc="http://www.omg.org/spec/DD/20100524/DC" xmlns:di="http://www.omg.org/spec/DD/20100524/DI" xmlns:zeebe="http://camunda.org/schema/zeebe/1.0" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xmlns:modeler="http://camunda.org/schema/modeler/1.0" id="Definitions_accessRequest" targetNamespace="http://bpmn.io/schema/bpmn" exporter="Camunda Modeler" exporterVersion="5.40.0" modeler:executionPlatform="Camunda Cloud" modeler:executionPlatformVersion="8.10.0">
+  <bpmn:process id="access-request" name="Access request" isExecutable="true">
+    <bpmn:documentation>A role in an application for one person: rules, approvals (decided by the approval-routing table), provisioning. Granted access continues in the access-grant process.</bpmn:documentation>
+    <bpmn:startEvent id="Start_requested" name="Access requested">
+      <bpmn:outgoing>Flow_Start_requested_Task_checkRules</bpmn:outgoing>
+    </bpmn:startEvent>
+    <bpmn:serviceTask id="Task_checkRules" name="Check request rules">
+      <bpmn:documentation>Duplicates, already granted access, open request limit, required training. Throws REQUEST_RULE_VIOLATION.</bpmn:documentation>
+      <bpmn:extensionElements><zeebe:taskDefinition type="check-request-rules" retries="3" /></bpmn:extensionElements>
+      <bpmn:incoming>Flow_Start_requested_Task_checkRules</bpmn:incoming>
+      <bpmn:outgoing>Flow_Task_checkRules_Task_route</bpmn:outgoing>
+    </bpmn:serviceTask>
+    <bpmn:businessRuleTask id="Task_route" name="Determine approvers">
+      <bpmn:extensionElements><zeebe:calledDecision decisionId="approval-routing" resultVariable="routing" /><zeebe:ioMapping><zeebe:output source="=routing" target="routing" /><zeebe:output source="=min([routing.validDays, roleValidityDays])" target="validDays" /></zeebe:ioMapping></bpmn:extensionElements>
+      <bpmn:incoming>Flow_Task_checkRules_Task_route</bpmn:incoming>
+      <bpmn:outgoing>Flow_Task_route_Gw_managerNeeded</bpmn:outgoing>
+    </bpmn:businessRuleTask>
+    <bpmn:exclusiveGateway id="Gw_managerNeeded" name="Manager approval needed?" default="Flow_Gw_managerNeeded_Gw_managerJoin">
+      <bpmn:incoming>Flow_Task_route_Gw_managerNeeded</bpmn:incoming>
+      <bpmn:outgoing>Flow_Gw_managerNeeded_Task_managerApproval</bpmn:outgoing>
+      <bpmn:outgoing>Flow_Gw_managerNeeded_Gw_managerJoin</bpmn:outgoing>
+    </bpmn:exclusiveGateway>
+    <bpmn:userTask id="Task_managerApproval" name="Manager approval">
+      <bpmn:extensionElements><zeebe:userTask /><zeebe:assignmentDefinition assignee="=managerId" /><zeebe:formDefinition formId="approval-decision" /><zeebe:taskSchedule dueDate="=now() + duration(&quot;P5D&quot;)" /><zeebe:ioMapping><zeebe:output source="=decision" target="managerDecision" /><zeebe:output source="=comment" target="managerComment" /><zeebe:output source="=decidedBy" target="managerDecidedBy" /><zeebe:output source="=decision" target="lastDecision" /><zeebe:output source="=&quot;manager&quot;" target="lastStep" /><zeebe:output source="=comment" target="lastComment" /></zeebe:ioMapping></bpmn:extensionElements>
+      <bpmn:incoming>Flow_Gw_managerNeeded_Task_managerApproval</bpmn:incoming>
+      <bpmn:outgoing>Flow_Task_managerApproval_Gw_managerOk</bpmn:outgoing>
+    </bpmn:userTask>
+    <bpmn:boundaryEvent id="Timer_managerReminder" name="Every 2 days" attachedToRef="Task_managerApproval" cancelActivity="false">
+      <bpmn:outgoing>Flow_Timer_managerReminder_Task_managerRemind</bpmn:outgoing>
+      <bpmn:timerEventDefinition id="Timer_managerReminder_def"><bpmn:timeCycle xsi:type="bpmn:tFormalExpression">R2/P2D</bpmn:timeCycle></bpmn:timerEventDefinition>
+    </bpmn:boundaryEvent>
+    <bpmn:serviceTask id="Task_managerRemind" name="Remind approver">
+      <bpmn:extensionElements><zeebe:taskDefinition type="notify" retries="3" /><zeebe:taskHeaders><zeebe:header key="template" value="reminder-manager" /></zeebe:taskHeaders></bpmn:extensionElements>
+      <bpmn:incoming>Flow_Timer_managerReminder_Task_managerRemind</bpmn:incoming>
+      <bpmn:outgoing>Flow_Task_managerRemind_End_managerReminded</bpmn:outgoing>
+    </bpmn:serviceTask>
+    <bpmn:endEvent id="End_managerReminded">
+      <bpmn:incoming>Flow_Task_managerRemind_End_managerReminded</bpmn:incoming>
+    </bpmn:endEvent>
+    <bpmn:boundaryEvent id="Timer_managerTimeout" name="After 7 days" attachedToRef="Task_managerApproval">
+      <bpmn:extensionElements><zeebe:ioMapping><zeebe:output source="=&quot;expired&quot;" target="lastDecision" /><zeebe:output source="=&quot;manager&quot;" target="lastStep" /><zeebe:output source="=null" target="lastComment" /></zeebe:ioMapping></bpmn:extensionElements>
+      <bpmn:outgoing>Flow_Timer_managerTimeout_Gw_declined</bpmn:outgoing>
+      <bpmn:timerEventDefinition id="Timer_managerTimeout_def"><bpmn:timeDuration xsi:type="bpmn:tFormalExpression">P7D</bpmn:timeDuration></bpmn:timerEventDefinition>
+    </bpmn:boundaryEvent>
+    <bpmn:exclusiveGateway id="Gw_managerOk" name="Approved?" default="Flow_Gw_managerOk_Gw_declined">
+      <bpmn:incoming>Flow_Task_managerApproval_Gw_managerOk</bpmn:incoming>
+      <bpmn:outgoing>Flow_Gw_managerOk_Gw_managerJoin</bpmn:outgoing>
+      <bpmn:outgoing>Flow_Gw_managerOk_Gw_declined</bpmn:outgoing>
+    </bpmn:exclusiveGateway>
+    <bpmn:exclusiveGateway id="Gw_managerJoin">
+      <bpmn:incoming>Flow_Gw_managerNeeded_Gw_managerJoin</bpmn:incoming>
+      <bpmn:incoming>Flow_Gw_managerOk_Gw_managerJoin</bpmn:incoming>
+      <bpmn:outgoing>Flow_Gw_managerJoin_Task_ownerApproval</bpmn:outgoing>
+    </bpmn:exclusiveGateway>
+    <bpmn:userTask id="Task_ownerApproval" name="Application owner approval">
+      <bpmn:extensionElements><zeebe:userTask /><zeebe:assignmentDefinition assignee="=ownerId" /><zeebe:formDefinition formId="approval-decision" /><zeebe:taskSchedule dueDate="=now() + duration(&quot;P5D&quot;)" /><zeebe:ioMapping><zeebe:output source="=decision" target="ownerDecision" /><zeebe:output source="=comment" target="ownerComment" /><zeebe:output source="=decidedBy" target="ownerDecidedBy" /><zeebe:output source="=decision" target="lastDecision" /><zeebe:output source="=&quot;owner&quot;" target="lastStep" /><zeebe:output source="=comment" target="lastComment" /></zeebe:ioMapping></bpmn:extensionElements>
+      <bpmn:incoming>Flow_Gw_managerJoin_Task_ownerApproval</bpmn:incoming>
+      <bpmn:outgoing>Flow_Task_ownerApproval_Gw_ownerOk</bpmn:outgoing>
+    </bpmn:userTask>
+    <bpmn:boundaryEvent id="Timer_ownerReminder" name="Every 2 days" attachedToRef="Task_ownerApproval" cancelActivity="false">
+      <bpmn:outgoing>Flow_Timer_ownerReminder_Task_ownerRemind</bpmn:outgoing>
+      <bpmn:timerEventDefinition id="Timer_ownerReminder_def"><bpmn:timeCycle xsi:type="bpmn:tFormalExpression">R2/P2D</bpmn:timeCycle></bpmn:timerEventDefinition>
+    </bpmn:boundaryEvent>
+    <bpmn:serviceTask id="Task_ownerRemind" name="Remind approver">
+      <bpmn:extensionElements><zeebe:taskDefinition type="notify" retries="3" /><zeebe:taskHeaders><zeebe:header key="template" value="reminder-owner" /></zeebe:taskHeaders></bpmn:extensionElements>
+      <bpmn:incoming>Flow_Timer_ownerReminder_Task_ownerRemind</bpmn:incoming>
+      <bpmn:outgoing>Flow_Task_ownerRemind_End_ownerReminded</bpmn:outgoing>
+    </bpmn:serviceTask>
+    <bpmn:endEvent id="End_ownerReminded">
+      <bpmn:incoming>Flow_Task_ownerRemind_End_ownerReminded</bpmn:incoming>
+    </bpmn:endEvent>
+    <bpmn:boundaryEvent id="Timer_ownerTimeout" name="After 7 days" attachedToRef="Task_ownerApproval">
+      <bpmn:extensionElements><zeebe:ioMapping><zeebe:output source="=&quot;expired&quot;" target="lastDecision" /><zeebe:output source="=&quot;owner&quot;" target="lastStep" /><zeebe:output source="=null" target="lastComment" /></zeebe:ioMapping></bpmn:extensionElements>
+      <bpmn:outgoing>Flow_Timer_ownerTimeout_Gw_declined</bpmn:outgoing>
+      <bpmn:timerEventDefinition id="Timer_ownerTimeout_def"><bpmn:timeDuration xsi:type="bpmn:tFormalExpression">P7D</bpmn:timeDuration></bpmn:timerEventDefinition>
+    </bpmn:boundaryEvent>
+    <bpmn:exclusiveGateway id="Gw_ownerOk" name="Approved?" default="Flow_Gw_ownerOk_Gw_declined">
+      <bpmn:incoming>Flow_Task_ownerApproval_Gw_ownerOk</bpmn:incoming>
+      <bpmn:outgoing>Flow_Gw_ownerOk_Gw_securityNeeded</bpmn:outgoing>
+      <bpmn:outgoing>Flow_Gw_ownerOk_Gw_declined</bpmn:outgoing>
+    </bpmn:exclusiveGateway>
+    <bpmn:exclusiveGateway id="Gw_securityNeeded" name="Security approval needed?" default="Flow_Gw_securityNeeded_Gw_securityJoin">
+      <bpmn:incoming>Flow_Gw_ownerOk_Gw_securityNeeded</bpmn:incoming>
+      <bpmn:outgoing>Flow_Gw_securityNeeded_Task_securityApproval</bpmn:outgoing>
+      <bpmn:outgoing>Flow_Gw_securityNeeded_Gw_securityJoin</bpmn:outgoing>
+    </bpmn:exclusiveGateway>
+    <bpmn:userTask id="Task_securityApproval" name="Security approval">
+      <bpmn:extensionElements><zeebe:userTask /><zeebe:assignmentDefinition candidateGroups="security-officers" /><zeebe:formDefinition formId="approval-decision" /><zeebe:taskSchedule dueDate="=now() + duration(&quot;P5D&quot;)" /><zeebe:ioMapping><zeebe:output source="=decision" target="securityDecision" /><zeebe:output source="=comment" target="securityComment" /><zeebe:output source="=decidedBy" target="securityDecidedBy" /><zeebe:output source="=decision" target="lastDecision" /><zeebe:output source="=&quot;security&quot;" target="lastStep" /><zeebe:output source="=comment" target="lastComment" /></zeebe:ioMapping></bpmn:extensionElements>
+      <bpmn:incoming>Flow_Gw_securityNeeded_Task_securityApproval</bpmn:incoming>
+      <bpmn:outgoing>Flow_Task_securityApproval_Gw_securityOk</bpmn:outgoing>
+    </bpmn:userTask>
+    <bpmn:boundaryEvent id="Timer_securityReminder" name="Every 2 days" attachedToRef="Task_securityApproval" cancelActivity="false">
+      <bpmn:outgoing>Flow_Timer_securityReminder_Task_securityRemind</bpmn:outgoing>
+      <bpmn:timerEventDefinition id="Timer_securityReminder_def"><bpmn:timeCycle xsi:type="bpmn:tFormalExpression">R2/P2D</bpmn:timeCycle></bpmn:timerEventDefinition>
+    </bpmn:boundaryEvent>
+    <bpmn:serviceTask id="Task_securityRemind" name="Remind approver">
+      <bpmn:extensionElements><zeebe:taskDefinition type="notify" retries="3" /><zeebe:taskHeaders><zeebe:header key="template" value="reminder-security" /></zeebe:taskHeaders></bpmn:extensionElements>
+      <bpmn:incoming>Flow_Timer_securityReminder_Task_securityRemind</bpmn:incoming>
+      <bpmn:outgoing>Flow_Task_securityRemind_End_securityReminded</bpmn:outgoing>
+    </bpmn:serviceTask>
+    <bpmn:endEvent id="End_securityReminded">
+      <bpmn:incoming>Flow_Task_securityRemind_End_securityReminded</bpmn:incoming>
+    </bpmn:endEvent>
+    <bpmn:boundaryEvent id="Timer_securityTimeout" name="After 7 days" attachedToRef="Task_securityApproval">
+      <bpmn:extensionElements><zeebe:ioMapping><zeebe:output source="=&quot;expired&quot;" target="lastDecision" /><zeebe:output source="=&quot;security&quot;" target="lastStep" /><zeebe:output source="=null" target="lastComment" /></zeebe:ioMapping></bpmn:extensionElements>
+      <bpmn:outgoing>Flow_Timer_securityTimeout_Gw_declined</bpmn:outgoing>
+      <bpmn:timerEventDefinition id="Timer_securityTimeout_def"><bpmn:timeDuration xsi:type="bpmn:tFormalExpression">P7D</bpmn:timeDuration></bpmn:timerEventDefinition>
+    </bpmn:boundaryEvent>
+    <bpmn:exclusiveGateway id="Gw_securityOk" name="Approved?" default="Flow_Gw_securityOk_Gw_declined">
+      <bpmn:incoming>Flow_Task_securityApproval_Gw_securityOk</bpmn:incoming>
+      <bpmn:outgoing>Flow_Gw_securityOk_Gw_securityJoin</bpmn:outgoing>
+      <bpmn:outgoing>Flow_Gw_securityOk_Gw_declined</bpmn:outgoing>
+    </bpmn:exclusiveGateway>
+    <bpmn:exclusiveGateway id="Gw_securityJoin">
+      <bpmn:incoming>Flow_Gw_securityNeeded_Gw_securityJoin</bpmn:incoming>
+      <bpmn:incoming>Flow_Gw_securityOk_Gw_securityJoin</bpmn:incoming>
+      <bpmn:outgoing>Flow_Gw_securityJoin_Gw_provisioning</bpmn:outgoing>
+    </bpmn:exclusiveGateway>
+    <bpmn:exclusiveGateway id="Gw_provisioning" name="Provisioning" default="Flow_Gw_provisioning_Task_provision">
+      <bpmn:incoming>Flow_Gw_securityJoin_Gw_provisioning</bpmn:incoming>
+      <bpmn:outgoing>Flow_Gw_provisioning_Task_provision</bpmn:outgoing>
+      <bpmn:outgoing>Flow_Gw_provisioning_Task_manualProvision</bpmn:outgoing>
+    </bpmn:exclusiveGateway>
+    <bpmn:serviceTask id="Task_provision" name="Provision access">
+      <bpmn:documentation>LDAP group membership or the application API. Retries with back-off; after the last retry an incident is raised.</bpmn:documentation>
+      <bpmn:extensionElements><zeebe:taskDefinition type="provision-access" retries="5" /></bpmn:extensionElements>
+      <bpmn:incoming>Flow_Gw_provisioning_Task_provision</bpmn:incoming>
+      <bpmn:outgoing>Flow_Task_provision_Gw_provisioningJoin</bpmn:outgoing>
+    </bpmn:serviceTask>
+    <bpmn:userTask id="Task_manualProvision" name="Provision manually">
+      <bpmn:extensionElements><zeebe:userTask /><zeebe:assignmentDefinition candidateGroups="app-admins" /><zeebe:formDefinition formId="manual-provisioning" /><zeebe:ioMapping><zeebe:output source="=reference" target="provisioningReference" /><zeebe:output source="=decidedBy" target="provisionedBy" /></zeebe:ioMapping></bpmn:extensionElements>
+      <bpmn:incoming>Flow_Gw_provisioning_Task_manualProvision</bpmn:incoming>
+      <bpmn:outgoing>Flow_Task_manualProvision_Gw_provisioningJoin</bpmn:outgoing>
+    </bpmn:userTask>
+    <bpmn:exclusiveGateway id="Gw_provisioningJoin">
+      <bpmn:incoming>Flow_Task_provision_Gw_provisioningJoin</bpmn:incoming>
+      <bpmn:incoming>Flow_Task_manualProvision_Gw_provisioningJoin</bpmn:incoming>
+      <bpmn:outgoing>Flow_Gw_provisioningJoin_Task_notifyGranted</bpmn:outgoing>
+    </bpmn:exclusiveGateway>
+    <bpmn:serviceTask id="Task_notifyGranted" name="Notify: access granted">
+      <bpmn:extensionElements><zeebe:taskDefinition type="notify" retries="3" /><zeebe:taskHeaders><zeebe:header key="template" value="granted" /></zeebe:taskHeaders></bpmn:extensionElements>
+      <bpmn:incoming>Flow_Gw_provisioningJoin_Task_notifyGranted</bpmn:incoming>
+      <bpmn:outgoing>Flow_Task_notifyGranted_Send_lifecycle</bpmn:outgoing>
+    </bpmn:serviceTask>
+    <bpmn:sendTask id="Send_lifecycle" name="Hand over to access lifecycle">
+      <bpmn:documentation>Publishes the access-granted message, which starts the access-grant process (expiry, reviews, revocation).</bpmn:documentation>
+      <bpmn:extensionElements><zeebe:taskDefinition type="start-access-lifecycle" retries="3" /></bpmn:extensionElements>
+      <bpmn:incoming>Flow_Task_notifyGranted_Send_lifecycle</bpmn:incoming>
+      <bpmn:outgoing>Flow_Send_lifecycle_End_granted</bpmn:outgoing>
+    </bpmn:sendTask>
+    <bpmn:endEvent id="End_granted" name="Access granted">
+      <bpmn:incoming>Flow_Send_lifecycle_End_granted</bpmn:incoming>
+    </bpmn:endEvent>
+    <bpmn:boundaryEvent id="Error_ruleViolated" name="Rule violated" attachedToRef="Task_checkRules">
+      <bpmn:extensionElements><zeebe:ioMapping><zeebe:output source="=&quot;refused&quot;" target="lastDecision" /><zeebe:output source="=&quot;rules&quot;" target="lastStep" /><zeebe:output source="=refusalReason" target="lastComment" /></zeebe:ioMapping></bpmn:extensionElements>
+      <bpmn:outgoing>Flow_Error_ruleViolated_Gw_declined</bpmn:outgoing>
+      <bpmn:errorEventDefinition id="Error_ruleViolated_def" errorRef="Error_rule" />
+    </bpmn:boundaryEvent>
+    <bpmn:exclusiveGateway id="Gw_declined">
+      <bpmn:incoming>Flow_Gw_managerOk_Gw_declined</bpmn:incoming>
+      <bpmn:incoming>Flow_Gw_ownerOk_Gw_declined</bpmn:incoming>
+      <bpmn:incoming>Flow_Gw_securityOk_Gw_declined</bpmn:incoming>
+      <bpmn:incoming>Flow_Error_ruleViolated_Gw_declined</bpmn:incoming>
+      <bpmn:incoming>Flow_Timer_managerTimeout_Gw_declined</bpmn:incoming>
+      <bpmn:incoming>Flow_Timer_ownerTimeout_Gw_declined</bpmn:incoming>
+      <bpmn:incoming>Flow_Timer_securityTimeout_Gw_declined</bpmn:incoming>
+      <bpmn:outgoing>Flow_Gw_declined_Task_notifyDeclined</bpmn:outgoing>
+    </bpmn:exclusiveGateway>
+    <bpmn:serviceTask id="Task_notifyDeclined" name="Notify: not granted">
+      <bpmn:extensionElements><zeebe:taskDefinition type="notify" retries="3" /><zeebe:taskHeaders><zeebe:header key="template" value="declined" /></zeebe:taskHeaders></bpmn:extensionElements>
+      <bpmn:incoming>Flow_Gw_declined_Task_notifyDeclined</bpmn:incoming>
+      <bpmn:outgoing>Flow_Task_notifyDeclined_End_declined</bpmn:outgoing>
+    </bpmn:serviceTask>
+    <bpmn:endEvent id="End_declined" name="Not granted">
+      <bpmn:incoming>Flow_Task_notifyDeclined_End_declined</bpmn:incoming>
+    </bpmn:endEvent>
+    <bpmn:sequenceFlow id="Flow_Timer_managerReminder_Task_managerRemind" sourceRef="Timer_managerReminder" targetRef="Task_managerRemind" />
+    <bpmn:sequenceFlow id="Flow_Task_managerRemind_End_managerReminded" sourceRef="Task_managerRemind" targetRef="End_managerReminded" />
+    <bpmn:sequenceFlow id="Flow_Timer_ownerReminder_Task_ownerRemind" sourceRef="Timer_ownerReminder" targetRef="Task_ownerRemind" />
+    <bpmn:sequenceFlow id="Flow_Task_ownerRemind_End_ownerReminded" sourceRef="Task_ownerRemind" targetRef="End_ownerReminded" />
+    <bpmn:sequenceFlow id="Flow_Timer_securityReminder_Task_securityRemind" sourceRef="Timer_securityReminder" targetRef="Task_securityRemind" />
+    <bpmn:sequenceFlow id="Flow_Task_securityRemind_End_securityReminded" sourceRef="Task_securityRemind" targetRef="End_securityReminded" />
+    <bpmn:sequenceFlow id="Flow_Start_requested_Task_checkRules" sourceRef="Start_requested" targetRef="Task_checkRules" />
+    <bpmn:sequenceFlow id="Flow_Task_checkRules_Task_route" sourceRef="Task_checkRules" targetRef="Task_route" />
+    <bpmn:sequenceFlow id="Flow_Task_route_Gw_managerNeeded" sourceRef="Task_route" targetRef="Gw_managerNeeded" />
+    <bpmn:sequenceFlow id="Flow_Gw_managerNeeded_Task_managerApproval" name="yes" sourceRef="Gw_managerNeeded" targetRef="Task_managerApproval">
+      <bpmn:conditionExpression xsi:type="bpmn:tFormalExpression">=routing.managerApproval</bpmn:conditionExpression>
+    </bpmn:sequenceFlow>
+    <bpmn:sequenceFlow id="Flow_Gw_managerNeeded_Gw_managerJoin" name="no" sourceRef="Gw_managerNeeded" targetRef="Gw_managerJoin" />
+    <bpmn:sequenceFlow id="Flow_Task_managerApproval_Gw_managerOk" sourceRef="Task_managerApproval" targetRef="Gw_managerOk" />
+    <bpmn:sequenceFlow id="Flow_Gw_managerOk_Gw_managerJoin" name="yes" sourceRef="Gw_managerOk" targetRef="Gw_managerJoin">
+      <bpmn:conditionExpression xsi:type="bpmn:tFormalExpression">=managerDecision = &quot;approve&quot;</bpmn:conditionExpression>
+    </bpmn:sequenceFlow>
+    <bpmn:sequenceFlow id="Flow_Gw_managerOk_Gw_declined" name="no" sourceRef="Gw_managerOk" targetRef="Gw_declined" />
+    <bpmn:sequenceFlow id="Flow_Gw_managerJoin_Task_ownerApproval" sourceRef="Gw_managerJoin" targetRef="Task_ownerApproval" />
+    <bpmn:sequenceFlow id="Flow_Task_ownerApproval_Gw_ownerOk" sourceRef="Task_ownerApproval" targetRef="Gw_ownerOk" />
+    <bpmn:sequenceFlow id="Flow_Gw_ownerOk_Gw_securityNeeded" name="yes" sourceRef="Gw_ownerOk" targetRef="Gw_securityNeeded">
+      <bpmn:conditionExpression xsi:type="bpmn:tFormalExpression">=ownerDecision = &quot;approve&quot;</bpmn:conditionExpression>
+    </bpmn:sequenceFlow>
+    <bpmn:sequenceFlow id="Flow_Gw_ownerOk_Gw_declined" name="no" sourceRef="Gw_ownerOk" targetRef="Gw_declined" />
+    <bpmn:sequenceFlow id="Flow_Gw_securityNeeded_Task_securityApproval" name="yes" sourceRef="Gw_securityNeeded" targetRef="Task_securityApproval">
+      <bpmn:conditionExpression xsi:type="bpmn:tFormalExpression">=routing.securityApproval</bpmn:conditionExpression>
+    </bpmn:sequenceFlow>
+    <bpmn:sequenceFlow id="Flow_Gw_securityNeeded_Gw_securityJoin" name="no" sourceRef="Gw_securityNeeded" targetRef="Gw_securityJoin" />
+    <bpmn:sequenceFlow id="Flow_Task_securityApproval_Gw_securityOk" sourceRef="Task_securityApproval" targetRef="Gw_securityOk" />
+    <bpmn:sequenceFlow id="Flow_Gw_securityOk_Gw_securityJoin" name="yes" sourceRef="Gw_securityOk" targetRef="Gw_securityJoin">
+      <bpmn:conditionExpression xsi:type="bpmn:tFormalExpression">=securityDecision = &quot;approve&quot;</bpmn:conditionExpression>
+    </bpmn:sequenceFlow>
+    <bpmn:sequenceFlow id="Flow_Gw_securityOk_Gw_declined" name="no" sourceRef="Gw_securityOk" targetRef="Gw_declined" />
+    <bpmn:sequenceFlow id="Flow_Gw_securityJoin_Gw_provisioning" sourceRef="Gw_securityJoin" targetRef="Gw_provisioning" />
+    <bpmn:sequenceFlow id="Flow_Gw_provisioning_Task_provision" name="automatic" sourceRef="Gw_provisioning" targetRef="Task_provision" />
+    <bpmn:sequenceFlow id="Flow_Gw_provisioning_Task_manualProvision" name="manual" sourceRef="Gw_provisioning" targetRef="Task_manualProvision">
+      <bpmn:conditionExpression xsi:type="bpmn:tFormalExpression">=provisioning = &quot;manual&quot;</bpmn:conditionExpression>
+    </bpmn:sequenceFlow>
+    <bpmn:sequenceFlow id="Flow_Task_provision_Gw_provisioningJoin" sourceRef="Task_provision" targetRef="Gw_provisioningJoin" />
+    <bpmn:sequenceFlow id="Flow_Task_manualProvision_Gw_provisioningJoin" sourceRef="Task_manualProvision" targetRef="Gw_provisioningJoin" />
+    <bpmn:sequenceFlow id="Flow_Gw_provisioningJoin_Task_notifyGranted" sourceRef="Gw_provisioningJoin" targetRef="Task_notifyGranted" />
+    <bpmn:sequenceFlow id="Flow_Task_notifyGranted_Send_lifecycle" sourceRef="Task_notifyGranted" targetRef="Send_lifecycle" />
+    <bpmn:sequenceFlow id="Flow_Send_lifecycle_End_granted" sourceRef="Send_lifecycle" targetRef="End_granted" />
+    <bpmn:sequenceFlow id="Flow_Error_ruleViolated_Gw_declined" sourceRef="Error_ruleViolated" targetRef="Gw_declined" />
+    <bpmn:sequenceFlow id="Flow_Timer_managerTimeout_Gw_declined" sourceRef="Timer_managerTimeout" targetRef="Gw_declined" />
+    <bpmn:sequenceFlow id="Flow_Timer_ownerTimeout_Gw_declined" sourceRef="Timer_ownerTimeout" targetRef="Gw_declined" />
+    <bpmn:sequenceFlow id="Flow_Timer_securityTimeout_Gw_declined" sourceRef="Timer_securityTimeout" targetRef="Gw_declined" />
+    <bpmn:sequenceFlow id="Flow_Gw_declined_Task_notifyDeclined" sourceRef="Gw_declined" targetRef="Task_notifyDeclined" />
+    <bpmn:sequenceFlow id="Flow_Task_notifyDeclined_End_declined" sourceRef="Task_notifyDeclined" targetRef="End_declined" />
+    <bpmn:subProcess id="Sub_withdrawn" name="Request withdrawn" triggeredByEvent="true">
+      <bpmn:startEvent id="Start_withdrawn" name="Withdrawal requested">
+        <bpmn:outgoing>Flow_Start_withdrawn_Task_notifyWithdrawn</bpmn:outgoing>
+        <bpmn:messageEventDefinition id="Start_withdrawn_def" messageRef="Message_withdrawn" />
+      </bpmn:startEvent>
+      <bpmn:serviceTask id="Task_notifyWithdrawn" name="Notify: withdrawn">
+        <bpmn:extensionElements><zeebe:taskDefinition type="notify" retries="3" /><zeebe:taskHeaders><zeebe:header key="template" value="withdrawn" /></zeebe:taskHeaders></bpmn:extensionElements>
+        <bpmn:incoming>Flow_Start_withdrawn_Task_notifyWithdrawn</bpmn:incoming>
+        <bpmn:outgoing>Flow_Task_notifyWithdrawn_End_withdrawn</bpmn:outgoing>
+      </bpmn:serviceTask>
+      <bpmn:endEvent id="End_withdrawn" name="Withdrawn">
+        <bpmn:incoming>Flow_Task_notifyWithdrawn_End_withdrawn</bpmn:incoming>
+      </bpmn:endEvent>
+      <bpmn:sequenceFlow id="Flow_Start_withdrawn_Task_notifyWithdrawn" sourceRef="Start_withdrawn" targetRef="Task_notifyWithdrawn" />
+      <bpmn:sequenceFlow id="Flow_Task_notifyWithdrawn_End_withdrawn" sourceRef="Task_notifyWithdrawn" targetRef="End_withdrawn" />
+    </bpmn:subProcess>
+  </bpmn:process>
+  <bpmn:message id="Message_withdrawn" name="access-request-withdrawn">
+    <bpmn:extensionElements>
+      <zeebe:subscription correlationKey="=requestId" />
+    </bpmn:extensionElements>
+  </bpmn:message>
+  <bpmn:error id="Error_rule" name="Request rule violated" errorCode="REQUEST_RULE_VIOLATION" />
+  <bpmndi:BPMNDiagram id="access-request_diagram">
+    <bpmndi:BPMNPlane id="access-request_plane" bpmnElement="access-request">
+      <bpmndi:BPMNShape id="Sub_withdrawn_di" bpmnElement="Sub_withdrawn" isExpanded="true">
+        <dc:Bounds x="200" y="600" width="420" height="150" />
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="Start_requested_di" bpmnElement="Start_requested">
+        <dc:Bounds x="142" y="202" width="36" height="36" />
+        <bpmndi:BPMNLabel>
+          <dc:Bounds x="110" y="243" width="99" height="14" />
+        </bpmndi:BPMNLabel>
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="Task_checkRules_di" bpmnElement="Task_checkRules">
+        <dc:Bounds x="240" y="180" width="100" height="80" />
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="Task_route_di" bpmnElement="Task_route">
+        <dc:Bounds x="390" y="180" width="100" height="80" />
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="Gw_managerNeeded_di" bpmnElement="Gw_managerNeeded" isMarkerVisible="true">
+        <dc:Bounds x="545" y="195" width="50" height="50" />
+        <bpmndi:BPMNLabel>
+          <dc:Bounds x="515" y="250" width="110" height="28" />
+        </bpmndi:BPMNLabel>
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="Task_managerApproval_di" bpmnElement="Task_managerApproval">
+        <dc:Bounds x="640" y="180" width="100" height="80" />
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="Timer_managerReminder_di" bpmnElement="Timer_managerReminder">
+        <dc:Bounds x="644" y="242" width="36" height="36" />
+        <bpmndi:BPMNLabel>
+          <dc:Bounds x="568" y="276" width="74" height="14" />
+        </bpmndi:BPMNLabel>
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="Task_managerRemind_di" bpmnElement="Task_managerRemind">
+        <dc:Bounds x="580" y="340" width="100" height="80" />
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="End_managerReminded_di" bpmnElement="End_managerReminded">
+        <dc:Bounds x="612" y="452" width="36" height="36" />
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="Timer_managerTimeout_di" bpmnElement="Timer_managerTimeout">
+        <dc:Bounds x="700" y="242" width="36" height="36" />
+        <bpmndi:BPMNLabel>
+          <dc:Bounds x="738" y="276" width="74" height="14" />
+        </bpmndi:BPMNLabel>
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="Gw_managerOk_di" bpmnElement="Gw_managerOk" isMarkerVisible="true">
+        <dc:Bounds x="795" y="195" width="50" height="50" />
+        <bpmndi:BPMNLabel>
+          <dc:Bounds x="790" y="250" width="60" height="14" />
+        </bpmndi:BPMNLabel>
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="Gw_managerJoin_di" bpmnElement="Gw_managerJoin" isMarkerVisible="true">
+        <dc:Bounds x="895" y="195" width="50" height="50" />
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="Task_ownerApproval_di" bpmnElement="Task_ownerApproval">
+        <dc:Bounds x="990" y="180" width="100" height="80" />
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="Timer_ownerReminder_di" bpmnElement="Timer_ownerReminder">
+        <dc:Bounds x="994" y="242" width="36" height="36" />
+        <bpmndi:BPMNLabel>
+          <dc:Bounds x="918" y="276" width="74" height="14" />
+        </bpmndi:BPMNLabel>
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="Task_ownerRemind_di" bpmnElement="Task_ownerRemind">
+        <dc:Bounds x="930" y="340" width="100" height="80" />
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="End_ownerReminded_di" bpmnElement="End_ownerReminded">
+        <dc:Bounds x="962" y="452" width="36" height="36" />
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="Timer_ownerTimeout_di" bpmnElement="Timer_ownerTimeout">
+        <dc:Bounds x="1050" y="242" width="36" height="36" />
+        <bpmndi:BPMNLabel>
+          <dc:Bounds x="1088" y="276" width="74" height="14" />
+        </bpmndi:BPMNLabel>
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="Gw_ownerOk_di" bpmnElement="Gw_ownerOk" isMarkerVisible="true">
+        <dc:Bounds x="1145" y="195" width="50" height="50" />
+        <bpmndi:BPMNLabel>
+          <dc:Bounds x="1140" y="250" width="60" height="14" />
+        </bpmndi:BPMNLabel>
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="Gw_securityNeeded_di" bpmnElement="Gw_securityNeeded" isMarkerVisible="true">
+        <dc:Bounds x="1245" y="195" width="50" height="50" />
+        <bpmndi:BPMNLabel>
+          <dc:Bounds x="1215" y="250" width="110" height="28" />
+        </bpmndi:BPMNLabel>
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="Task_securityApproval_di" bpmnElement="Task_securityApproval">
+        <dc:Bounds x="1340" y="180" width="100" height="80" />
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="Timer_securityReminder_di" bpmnElement="Timer_securityReminder">
+        <dc:Bounds x="1344" y="242" width="36" height="36" />
+        <bpmndi:BPMNLabel>
+          <dc:Bounds x="1268" y="276" width="74" height="14" />
+        </bpmndi:BPMNLabel>
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="Task_securityRemind_di" bpmnElement="Task_securityRemind">
+        <dc:Bounds x="1280" y="340" width="100" height="80" />
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="End_securityReminded_di" bpmnElement="End_securityReminded">
+        <dc:Bounds x="1312" y="452" width="36" height="36" />
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="Timer_securityTimeout_di" bpmnElement="Timer_securityTimeout">
+        <dc:Bounds x="1400" y="242" width="36" height="36" />
+        <bpmndi:BPMNLabel>
+          <dc:Bounds x="1438" y="276" width="74" height="14" />
+        </bpmndi:BPMNLabel>
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="Gw_securityOk_di" bpmnElement="Gw_securityOk" isMarkerVisible="true">
+        <dc:Bounds x="1495" y="195" width="50" height="50" />
+        <bpmndi:BPMNLabel>
+          <dc:Bounds x="1490" y="250" width="60" height="14" />
+        </bpmndi:BPMNLabel>
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="Gw_securityJoin_di" bpmnElement="Gw_securityJoin" isMarkerVisible="true">
+        <dc:Bounds x="1595" y="195" width="50" height="50" />
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="Gw_provisioning_di" bpmnElement="Gw_provisioning" isMarkerVisible="true">
+        <dc:Bounds x="1695" y="195" width="50" height="50" />
+        <bpmndi:BPMNLabel>
+          <dc:Bounds x="1683" y="250" width="74" height="14" />
+        </bpmndi:BPMNLabel>
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="Task_provision_di" bpmnElement="Task_provision">
+        <dc:Bounds x="1800" y="180" width="100" height="80" />
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="Task_manualProvision_di" bpmnElement="Task_manualProvision">
+        <dc:Bounds x="1800" y="340" width="100" height="80" />
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="Gw_provisioningJoin_di" bpmnElement="Gw_provisioningJoin" isMarkerVisible="true">
+        <dc:Bounds x="1955" y="195" width="50" height="50" />
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="Task_notifyGranted_di" bpmnElement="Task_notifyGranted">
+        <dc:Bounds x="2050" y="180" width="100" height="80" />
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="Send_lifecycle_di" bpmnElement="Send_lifecycle">
+        <dc:Bounds x="2190" y="180" width="100" height="80" />
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="End_granted_di" bpmnElement="End_granted">
+        <dc:Bounds x="2352" y="202" width="36" height="36" />
+        <bpmndi:BPMNLabel>
+          <dc:Bounds x="2327" y="243" width="87" height="14" />
+        </bpmndi:BPMNLabel>
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="Error_ruleViolated_di" bpmnElement="Error_ruleViolated">
+        <dc:Bounds x="272" y="242" width="36" height="36" />
+        <bpmndi:BPMNLabel>
+          <dc:Bounds x="310" y="276" width="81" height="14" />
+        </bpmndi:BPMNLabel>
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="Gw_declined_di" bpmnElement="Gw_declined" isMarkerVisible="true">
+        <dc:Bounds x="1615" y="495" width="50" height="50" />
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="Task_notifyDeclined_di" bpmnElement="Task_notifyDeclined">
+        <dc:Bounds x="1720" y="480" width="100" height="80" />
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="End_declined_di" bpmnElement="End_declined">
+        <dc:Bounds x="1882" y="502" width="36" height="36" />
+        <bpmndi:BPMNLabel>
+          <dc:Bounds x="1866" y="543" width="68" height="14" />
+        </bpmndi:BPMNLabel>
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="Start_withdrawn_di" bpmnElement="Start_withdrawn">
+        <dc:Bounds x="252" y="657" width="36" height="36" />
+        <bpmndi:BPMNLabel>
+          <dc:Bounds x="215" y="698" width="110" height="28" />
+        </bpmndi:BPMNLabel>
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="Task_notifyWithdrawn_di" bpmnElement="Task_notifyWithdrawn">
+        <dc:Bounds x="350" y="635" width="100" height="80" />
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="End_withdrawn_di" bpmnElement="End_withdrawn">
+        <dc:Bounds x="522" y="657" width="36" height="36" />
+        <bpmndi:BPMNLabel>
+          <dc:Bounds x="510" y="698" width="60" height="14" />
+        </bpmndi:BPMNLabel>
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNEdge id="Flow_Timer_managerReminder_Task_managerRemind_di" bpmnElement="Flow_Timer_managerReminder_Task_managerRemind">
+        <di:waypoint x="662" y="278" />
+        <di:waypoint x="662" y="340" />
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="Flow_Task_managerRemind_End_managerReminded_di" bpmnElement="Flow_Task_managerRemind_End_managerReminded">
+        <di:waypoint x="630" y="420" />
+        <di:waypoint x="630" y="452" />
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="Flow_Timer_ownerReminder_Task_ownerRemind_di" bpmnElement="Flow_Timer_ownerReminder_Task_ownerRemind">
+        <di:waypoint x="1012" y="278" />
+        <di:waypoint x="1012" y="340" />
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="Flow_Task_ownerRemind_End_ownerReminded_di" bpmnElement="Flow_Task_ownerRemind_End_ownerReminded">
+        <di:waypoint x="980" y="420" />
+        <di:waypoint x="980" y="452" />
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="Flow_Timer_securityReminder_Task_securityRemind_di" bpmnElement="Flow_Timer_securityReminder_Task_securityRemind">
+        <di:waypoint x="1362" y="278" />
+        <di:waypoint x="1362" y="340" />
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="Flow_Task_securityRemind_End_securityReminded_di" bpmnElement="Flow_Task_securityRemind_End_securityReminded">
+        <di:waypoint x="1330" y="420" />
+        <di:waypoint x="1330" y="452" />
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="Flow_Start_requested_Task_checkRules_di" bpmnElement="Flow_Start_requested_Task_checkRules">
+        <di:waypoint x="178" y="220" />
+        <di:waypoint x="240" y="220" />
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="Flow_Task_checkRules_Task_route_di" bpmnElement="Flow_Task_checkRules_Task_route">
+        <di:waypoint x="340" y="220" />
+        <di:waypoint x="390" y="220" />
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="Flow_Task_route_Gw_managerNeeded_di" bpmnElement="Flow_Task_route_Gw_managerNeeded">
+        <di:waypoint x="490" y="220" />
+        <di:waypoint x="545" y="220" />
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="Flow_Gw_managerNeeded_Task_managerApproval_di" bpmnElement="Flow_Gw_managerNeeded_Task_managerApproval">
+        <di:waypoint x="595" y="220" />
+        <di:waypoint x="640" y="220" />
+        <bpmndi:BPMNLabel>
+          <dc:Bounds x="606" y="202" width="22" height="14" />
+        </bpmndi:BPMNLabel>
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="Flow_Gw_managerNeeded_Gw_managerJoin_di" bpmnElement="Flow_Gw_managerNeeded_Gw_managerJoin">
+        <di:waypoint x="570" y="195" />
+        <di:waypoint x="570" y="110" />
+        <di:waypoint x="920" y="110" />
+        <di:waypoint x="920" y="195" />
+        <bpmndi:BPMNLabel>
+          <dc:Bounds x="576" y="146" width="16" height="14" />
+        </bpmndi:BPMNLabel>
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="Flow_Task_managerApproval_Gw_managerOk_di" bpmnElement="Flow_Task_managerApproval_Gw_managerOk">
+        <di:waypoint x="740" y="220" />
+        <di:waypoint x="795" y="220" />
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="Flow_Gw_managerOk_Gw_managerJoin_di" bpmnElement="Flow_Gw_managerOk_Gw_managerJoin">
+        <di:waypoint x="845" y="220" />
+        <di:waypoint x="895" y="220" />
+        <bpmndi:BPMNLabel>
+          <dc:Bounds x="858" y="202" width="22" height="14" />
+        </bpmndi:BPMNLabel>
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="Flow_Gw_managerOk_Gw_declined_di" bpmnElement="Flow_Gw_managerOk_Gw_declined">
+        <di:waypoint x="820" y="245" />
+        <di:waypoint x="820" y="520" />
+        <di:waypoint x="1615" y="520" />
+        <bpmndi:BPMNLabel>
+          <dc:Bounds x="826" y="376" width="16" height="14" />
+        </bpmndi:BPMNLabel>
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="Flow_Gw_managerJoin_Task_ownerApproval_di" bpmnElement="Flow_Gw_managerJoin_Task_ownerApproval">
+        <di:waypoint x="945" y="220" />
+        <di:waypoint x="990" y="220" />
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="Flow_Task_ownerApproval_Gw_ownerOk_di" bpmnElement="Flow_Task_ownerApproval_Gw_ownerOk">
+        <di:waypoint x="1090" y="220" />
+        <di:waypoint x="1145" y="220" />
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="Flow_Gw_ownerOk_Gw_securityNeeded_di" bpmnElement="Flow_Gw_ownerOk_Gw_securityNeeded">
+        <di:waypoint x="1195" y="220" />
+        <di:waypoint x="1245" y="220" />
+        <bpmndi:BPMNLabel>
+          <dc:Bounds x="1208" y="202" width="22" height="14" />
+        </bpmndi:BPMNLabel>
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="Flow_Gw_ownerOk_Gw_declined_di" bpmnElement="Flow_Gw_ownerOk_Gw_declined">
+        <di:waypoint x="1170" y="245" />
+        <di:waypoint x="1170" y="520" />
+        <di:waypoint x="1615" y="520" />
+        <bpmndi:BPMNLabel>
+          <dc:Bounds x="1176" y="376" width="16" height="14" />
+        </bpmndi:BPMNLabel>
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="Flow_Gw_securityNeeded_Task_securityApproval_di" bpmnElement="Flow_Gw_securityNeeded_Task_securityApproval">
+        <di:waypoint x="1295" y="220" />
+        <di:waypoint x="1340" y="220" />
+        <bpmndi:BPMNLabel>
+          <dc:Bounds x="1306" y="202" width="22" height="14" />
+        </bpmndi:BPMNLabel>
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="Flow_Gw_securityNeeded_Gw_securityJoin_di" bpmnElement="Flow_Gw_securityNeeded_Gw_securityJoin">
+        <di:waypoint x="1270" y="195" />
+        <di:waypoint x="1270" y="110" />
+        <di:waypoint x="1620" y="110" />
+        <di:waypoint x="1620" y="195" />
+        <bpmndi:BPMNLabel>
+          <dc:Bounds x="1276" y="146" width="16" height="14" />
+        </bpmndi:BPMNLabel>
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="Flow_Task_securityApproval_Gw_securityOk_di" bpmnElement="Flow_Task_securityApproval_Gw_securityOk">
+        <di:waypoint x="1440" y="220" />
+        <di:waypoint x="1495" y="220" />
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="Flow_Gw_securityOk_Gw_securityJoin_di" bpmnElement="Flow_Gw_securityOk_Gw_securityJoin">
+        <di:waypoint x="1545" y="220" />
+        <di:waypoint x="1595" y="220" />
+        <bpmndi:BPMNLabel>
+          <dc:Bounds x="1558" y="202" width="22" height="14" />
+        </bpmndi:BPMNLabel>
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="Flow_Gw_securityOk_Gw_declined_di" bpmnElement="Flow_Gw_securityOk_Gw_declined">
+        <di:waypoint x="1520" y="245" />
+        <di:waypoint x="1520" y="520" />
+        <di:waypoint x="1615" y="520" />
+        <bpmndi:BPMNLabel>
+          <dc:Bounds x="1526" y="376" width="16" height="14" />
+        </bpmndi:BPMNLabel>
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="Flow_Gw_securityJoin_Gw_provisioning_di" bpmnElement="Flow_Gw_securityJoin_Gw_provisioning">
+        <di:waypoint x="1645" y="220" />
+        <di:waypoint x="1695" y="220" />
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="Flow_Gw_provisioning_Task_provision_di" bpmnElement="Flow_Gw_provisioning_Task_provision">
+        <di:waypoint x="1745" y="220" />
+        <di:waypoint x="1800" y="220" />
+        <bpmndi:BPMNLabel>
+          <dc:Bounds x="1760" y="202" width="58" height="14" />
+        </bpmndi:BPMNLabel>
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="Flow_Gw_provisioning_Task_manualProvision_di" bpmnElement="Flow_Gw_provisioning_Task_manualProvision">
+        <di:waypoint x="1720" y="245" />
+        <di:waypoint x="1720" y="380" />
+        <di:waypoint x="1800" y="380" />
+        <bpmndi:BPMNLabel>
+          <dc:Bounds x="1726" y="306" width="40" height="14" />
+        </bpmndi:BPMNLabel>
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="Flow_Task_provision_Gw_provisioningJoin_di" bpmnElement="Flow_Task_provision_Gw_provisioningJoin">
+        <di:waypoint x="1900" y="220" />
+        <di:waypoint x="1955" y="220" />
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="Flow_Task_manualProvision_Gw_provisioningJoin_di" bpmnElement="Flow_Task_manualProvision_Gw_provisioningJoin">
+        <di:waypoint x="1900" y="380" />
+        <di:waypoint x="1980" y="380" />
+        <di:waypoint x="1980" y="245" />
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="Flow_Gw_provisioningJoin_Task_notifyGranted_di" bpmnElement="Flow_Gw_provisioningJoin_Task_notifyGranted">
+        <di:waypoint x="2005" y="220" />
+        <di:waypoint x="2050" y="220" />
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="Flow_Task_notifyGranted_Send_lifecycle_di" bpmnElement="Flow_Task_notifyGranted_Send_lifecycle">
+        <di:waypoint x="2150" y="220" />
+        <di:waypoint x="2190" y="220" />
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="Flow_Send_lifecycle_End_granted_di" bpmnElement="Flow_Send_lifecycle_End_granted">
+        <di:waypoint x="2290" y="220" />
+        <di:waypoint x="2352" y="220" />
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="Flow_Error_ruleViolated_Gw_declined_di" bpmnElement="Flow_Error_ruleViolated_Gw_declined">
+        <di:waypoint x="290" y="278" />
+        <di:waypoint x="290" y="520" />
+        <di:waypoint x="1615" y="520" />
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="Flow_Timer_managerTimeout_Gw_declined_di" bpmnElement="Flow_Timer_managerTimeout_Gw_declined">
+        <di:waypoint x="718" y="278" />
+        <di:waypoint x="718" y="520" />
+        <di:waypoint x="1615" y="520" />
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="Flow_Timer_ownerTimeout_Gw_declined_di" bpmnElement="Flow_Timer_ownerTimeout_Gw_declined">
+        <di:waypoint x="1068" y="278" />
+        <di:waypoint x="1068" y="520" />
+        <di:waypoint x="1615" y="520" />
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="Flow_Timer_securityTimeout_Gw_declined_di" bpmnElement="Flow_Timer_securityTimeout_Gw_declined">
+        <di:waypoint x="1418" y="278" />
+        <di:waypoint x="1418" y="520" />
+        <di:waypoint x="1615" y="520" />
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="Flow_Gw_declined_Task_notifyDeclined_di" bpmnElement="Flow_Gw_declined_Task_notifyDeclined">
+        <di:waypoint x="1665" y="520" />
+        <di:waypoint x="1720" y="520" />
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="Flow_Task_notifyDeclined_End_declined_di" bpmnElement="Flow_Task_notifyDeclined_End_declined">
+        <di:waypoint x="1820" y="520" />
+        <di:waypoint x="1882" y="520" />
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="Flow_Start_withdrawn_Task_notifyWithdrawn_di" bpmnElement="Flow_Start_withdrawn_Task_notifyWithdrawn">
+        <di:waypoint x="288" y="675" />
+        <di:waypoint x="350" y="675" />
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="Flow_Task_notifyWithdrawn_End_withdrawn_di" bpmnElement="Flow_Task_notifyWithdrawn_End_withdrawn">
+        <di:waypoint x="450" y="675" />
+        <di:waypoint x="522" y="675" />
+      </bpmndi:BPMNEdge>
+    </bpmndi:BPMNPlane>
+  </bpmndi:BPMNDiagram>
+</bpmn:definitions>

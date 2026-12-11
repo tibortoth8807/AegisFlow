@@ -1,0 +1,26 @@
+# Camunda 8.10 with the official Helm chart – a small development install next to Aegis Flow.
+#   helm repo add camunda https://helm.camunda.io && helm repo update
+#   helm install camunda camunda/camunda-platform -n aegis-flow --create-namespace -f k8s/camunda/values.yaml
+# Starting point only: check the chart's values for your chart version (helm show values camunda/camunda-platform).
+# Self-Managed is free for development and testing; production needs a Camunda licence.
+orchestration:
+  clusterSize: 1
+  partitionCount: 1
+  replicationFactor: 1
+  security:
+    authentication:
+      unprotectedApi: true
+    authorizations:
+      enabled: false
+  data:
+    secondaryStorage:
+      type: rdbms
+      rdbms:
+        url: jdbc:postgresql://postgres:5432/camunda
+        username: aegis
+  resources:
+    requests: { cpu: 500m, memory: 1Gi }
+connectors: { enabled: false }
+optimize: { enabled: false }
+identity: { enabled: false }
+elasticsearch: { enabled: false }

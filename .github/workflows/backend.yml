@@ -1,0 +1,86 @@
+name: Backend - build and test
+
+on:
+  push:
+    branches: [main]
+    paths-ignore: ['frontend/**', '**.md']
+  pull_request:
+  workflow_dispatch:
+
+jobs:
+  build-test:
+    name: Unit and API tests
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-dotnet@v4
+        with:
+          dotnet-version: 10.0.x
+      - run: dotnet restore AegisFlow.slnx
+      - run: dotnet build AegisFlow.slnx --no-restore -c Release
+      - name: Unit tests (rules, worker runtime, REST client, handlers, model contract - MSTest + Moq)
+        run: dotnet test tests/AegisFlow.UnitTests --no-build -c Release --logger "trx;LogFileName=unit.trx" --collect "XPlat Code Coverage"
+      - name: API integration tests (HTTP, auth, error contract, four-eyes - fake Camunda)
+        run: dotnet test tests/AegisFlow.IntegrationTests --no-build -c Release --filter "TestCategory!=Camunda" --logger "trx;LogFileName=api.trx"
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: test-results
+          path: tests/**/TestResults/**
+
+  camunda:
+    name: End to end on Camunda 8.10 (Testcontainers)
+    runs-on: ubuntu-latest
+    needs: build-test
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-dotnet@v4
+        with:
+          dotnet-version: 10.0.x
+      - run: docker pull camunda/camunda:8.10.0
+      - name: Real engine, deployed models, workers, API
+        run: dotnet test tests/AegisFlow.IntegrationTests -c Release --filter "TestCategory=Camunda" --logger "console;verbosity=normal"
+      - name: Process throughput (ask to granted under load)
+        env:
+          AEGISFLOW_PERF_OUT: ${{ github.workspace }}/perf-results
+        run: dotnet test tests/AegisFlow.PerformanceTests -c Release --filter "TestCategory=Camunda" --logger "console;verbosity=normal"
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: camunda-performance
+          path: perf-results/
+
+  performance:
+    name: API performance (own load framework)
+    runs-on: ubuntu-latest
+    needs: build-test
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-dotnet@v4
+        with:
+          dotnet-version: 10.0.x
+      - name: Load scenario with thresholds (results in the job summary)
+        env:
+          AEGISFLOW_PERF_OUT: ${{ github.workspace }}/perf-results
+        run: dotnet test tests/AegisFlow.PerformanceTests -c Release --filter "TestCategory=Performance" --logger "console;verbosity=normal"
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: api-performance
+          path: perf-results/
+
+  containers:
+    name: Images, compose and Kubernetes manifests
+    runs-on: ubuntu-latest
+    needs: build-test
+    steps:
+      - uses: actions/checkout@v4
+      - run: docker compose config --quiet
+      - run: docker build -f src/AegisFlow.Api/Dockerfile -t aegisflow-api:ci .
+      - run: docker build -f src/AegisFlow.Workers/Dockerfile -t aegisflow-workers:ci .
+      - name: Render and validate the manifests (kubeconform)
+        run: |
+          kubectl kustomize k8s/overlays/local > rendered.yaml
+          docker run --rm -v "$PWD:/w" ghcr.io/yannh/kubeconform:latest -strict -summary /w/rendered.yaml
+      - name: Validate the Prometheus configuration and alert rules
+        run: docker run --rm -v "$PWD/ops/prometheus:/p" --entrypoint promtool prom/prometheus:v3.5.0 check config /p/prometheus.yml

@@ -1,0 +1,14 @@
+<Project Sdk="Microsoft.NET.Sdk.Web">
+  <!-- The job workers: a host that polls Camunda for each job type, plus /metrics and /health for Prometheus and Kubernetes. -->
+  <ItemGroup>
+    <ProjectReference Include="..\AegisFlow.Core\AegisFlow.Core.csproj" />
+    <ProjectReference Include="..\AegisFlow.Camunda\AegisFlow.Camunda.csproj" />
+    <ProjectReference Include="..\AegisFlow.Infrastructure\AegisFlow.Infrastructure.csproj" />
+  </ItemGroup>
+  <ItemGroup>
+    <PackageReference Include="prometheus-net.AspNetCore" />
+  </ItemGroup>
+  <ItemGroup>
+    <InternalsVisibleTo Include="AegisFlow.UnitTests" />
+  </ItemGroup>
+</Project>

@@ -1,0 +1,27 @@
+{
+  "executionPlatform": "Camunda Cloud",
+  "executionPlatformVersion": "8.10.0",
+  "exporter": {
+    "name": "Camunda Modeler",
+    "version": "5.40.0"
+  },
+  "schemaVersion": 18,
+  "id": "manual-provisioning",
+  "type": "default",
+  "components": [
+    {
+      "type": "text",
+      "id": "Field_summary",
+      "text": "### Give **{{beneficiaryName}}** the role **{{role}}** in **{{appName}}**"
+    },
+    {
+      "type": "textfield",
+      "id": "Field_reference",
+      "key": "reference",
+      "label": "Change or ticket reference",
+      "validate": {
+        "required": true
+      }
+    }
+  ]
+}

@@ -1,0 +1,43 @@
+{
+  "executionPlatform": "Camunda Cloud",
+  "executionPlatformVersion": "8.10.0",
+  "exporter": {
+    "name": "Camunda Modeler",
+    "version": "5.40.0"
+  },
+  "schemaVersion": 18,
+  "id": "access-review",
+  "type": "default",
+  "components": [
+    {
+      "type": "text",
+      "id": "Field_summary",
+      "text": "### Does **{{beneficiaryName}}** still need **{{role}}** in **{{appName}}**?"
+    },
+    {
+      "type": "radio",
+      "id": "Field_decision",
+      "key": "decision",
+      "label": "Decision",
+      "validate": {
+        "required": true
+      },
+      "values": [
+        {
+          "label": "Keep the access",
+          "value": "keep"
+        },
+        {
+          "label": "Remove the access",
+          "value": "remove"
+        }
+      ]
+    },
+    {
+      "type": "textarea",
+      "id": "Field_comment",
+      "key": "comment",
+      "label": "Comment"
+    }
+  ]
+}

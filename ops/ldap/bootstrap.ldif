@@ -1,0 +1,681 @@
+# Base entries for the Docker demo: people of the fictional company and one groupOfNames per LDAP-provisioned role.
+dn: ou=people,dc=aegis,dc=example
+objectClass: organizationalUnit
+ou: people
+
+dn: ou=groups,dc=aegis,dc=example
+objectClass: organizationalUnit
+ou: groups
+
+dn: uid=timea.farkas,ou=people,dc=aegis,dc=example
+objectClass: inetOrgPerson
+uid: timea.farkas
+cn:: VMOtbWVhIEZhcmthcw==
+sn: Farkas
+mail: timea.farkas@aegis.example
+employeeNumber: E10001
+
+dn: uid=sandor.lakatos,ou=people,dc=aegis,dc=example
+objectClass: inetOrgPerson
+uid: sandor.lakatos
+cn:: U8OhbmRvciBMYWthdG9z
+sn: Lakatos
+mail: sandor.lakatos@aegis.example
+employeeNumber: E10002
+
+dn: uid=olena.shevchenko,ou=people,dc=aegis,dc=example
+objectClass: inetOrgPerson
+uid: olena.shevchenko
+cn: Olena Shevchenko
+sn: Shevchenko
+mail: olena.shevchenko@aegis.example
+employeeNumber: E10003
+
+dn: uid=gergo.kovacs,ou=people,dc=aegis,dc=example
+objectClass: inetOrgPerson
+uid: gergo.kovacs
+cn:: R2VyZ8WRIEtvdsOhY3M=
+sn:: S292w6Fjcw==
+mail: gergo.kovacs@aegis.example
+employeeNumber: E10004
+
+dn: uid=priya.patel,ou=people,dc=aegis,dc=example
+objectClass: inetOrgPerson
+uid: priya.patel
+cn: Priya Patel
+sn: Patel
+mail: priya.patel@aegis.example
+employeeNumber: E10005
+
+dn: uid=mia.gruber,ou=people,dc=aegis,dc=example
+objectClass: inetOrgPerson
+uid: mia.gruber
+cn: Mia Gruber
+sn: Gruber
+mail: mia.gruber@aegis.example
+employeeNumber: E10006
+
+dn: uid=marton.papp,ou=people,dc=aegis,dc=example
+objectClass: inetOrgPerson
+uid: marton.papp
+cn:: TcOhcnRvbiBQYXBw
+sn: Papp
+mail: marton.papp@aegis.example
+employeeNumber: E10007
+
+dn: uid=reka.szabo,ou=people,dc=aegis,dc=example
+objectClass: inetOrgPerson
+uid: reka.szabo
+cn:: UsOpa2EgU3phYsOz
+sn:: U3phYsOz
+mail: reka.szabo@aegis.example
+employeeNumber: E10008
+
+dn: uid=arjun.patel,ou=people,dc=aegis,dc=example
+objectClass: inetOrgPerson
+uid: arjun.patel
+cn: Arjun Patel
+sn: Patel
+mail: arjun.patel@aegis.example
+employeeNumber: E10009
+
+dn: uid=anna.olah,ou=people,dc=aegis,dc=example
+objectClass: inetOrgPerson
+uid: anna.olah
+cn:: QW5uYSBPbMOhaA==
+sn:: T2zDoWg=
+mail: anna.olah@aegis.example
+employeeNumber: E10010
+
+dn: uid=sandor.papp,ou=people,dc=aegis,dc=example
+objectClass: inetOrgPerson
+uid: sandor.papp
+cn:: U8OhbmRvciBQYXBw
+sn: Papp
+mail: sandor.papp@aegis.example
+employeeNumber: E10011
+
+dn: uid=timea.papp,ou=people,dc=aegis,dc=example
+objectClass: inetOrgPerson
+uid: timea.papp
+cn:: VMOtbWVhIFBhcHA=
+sn: Papp
+mail: timea.papp@aegis.example
+employeeNumber: E10012
+
+dn: uid=ioana.popescu,ou=people,dc=aegis,dc=example
+objectClass: inetOrgPerson
+uid: ioana.popescu
+cn: Ioana Popescu
+sn: Popescu
+mail: ioana.popescu@aegis.example
+employeeNumber: E10013
+
+dn: uid=peter.olah,ou=people,dc=aegis,dc=example
+objectClass: inetOrgPerson
+uid: peter.olah
+cn:: UMOpdGVyIE9sw6Fo
+sn:: T2zDoWg=
+mail: peter.olah@aegis.example
+employeeNumber: E10014
+
+dn: uid=gergo.horvath,ou=people,dc=aegis,dc=example
+objectClass: inetOrgPerson
+uid: gergo.horvath
+cn:: R2VyZ8WRIEhvcnbDoXRo
+sn:: SG9ydsOhdGg=
+mail: gergo.horvath@aegis.example
+employeeNumber: E10015
+
+dn: uid=mia.huber,ou=people,dc=aegis,dc=example
+objectClass: inetOrgPerson
+uid: mia.huber
+cn: Mia Huber
+sn: Huber
+mail: mia.huber@aegis.example
+employeeNumber: E10016
+
+dn: uid=ioana.ionescu,ou=people,dc=aegis,dc=example
+objectClass: inetOrgPerson
+uid: ioana.ionescu
+cn: Ioana Ionescu
+sn: Ionescu
+mail: ioana.ionescu@aegis.example
+employeeNumber: E10017
+
+dn: uid=ines.ferreira,ou=people,dc=aegis,dc=example
+objectClass: inetOrgPerson
+uid: ines.ferreira
+cn:: SW7DqnMgRmVycmVpcmE=
+sn: Ferreira
+mail: ines.ferreira@aegis.example
+employeeNumber: E10018
+
+dn: uid=csilla.lakatos,ou=people,dc=aegis,dc=example
+objectClass: inetOrgPerson
+uid: csilla.lakatos
+cn: Csilla Lakatos
+sn: Lakatos
+mail: csilla.lakatos@aegis.example
+employeeNumber: E10019
+
+dn: uid=peter.varga,ou=people,dc=aegis,dc=example
+objectClass: inetOrgPerson
+uid: peter.varga
+cn:: UMOpdGVyIFZhcmdh
+sn: Varga
+mail: peter.varga@aegis.example
+employeeNumber: E10020
+
+dn: uid=peter.horvath,ou=people,dc=aegis,dc=example
+objectClass: inetOrgPerson
+uid: peter.horvath
+cn:: UMOpdGVyIEhvcnbDoXRo
+sn:: SG9ydsOhdGg=
+mail: peter.horvath@aegis.example
+employeeNumber: E10021
+
+dn: uid=gabriella.lakatos,ou=people,dc=aegis,dc=example
+objectClass: inetOrgPerson
+uid: gabriella.lakatos
+cn: Gabriella Lakatos
+sn: Lakatos
+mail: gabriella.lakatos@aegis.example
+employeeNumber: E10022
+
+dn: uid=tiago.silva,ou=people,dc=aegis,dc=example
+objectClass: inetOrgPerson
+uid: tiago.silva
+cn: Tiago Silva
+sn: Silva
+mail: tiago.silva@aegis.example
+employeeNumber: E10023
+
+dn: uid=marton.juhasz,ou=people,dc=aegis,dc=example
+objectClass: inetOrgPerson
+uid: marton.juhasz
+cn:: TcOhcnRvbiBKdWjDoXN6
+sn:: SnVow6Fzeg==
+mail: marton.juhasz@aegis.example
+employeeNumber: E10024
+
+dn: uid=istvan.meszaros,ou=people,dc=aegis,dc=example
+objectClass: inetOrgPerson
+uid: istvan.meszaros
+cn:: SXN0dsOhbiBNw6lzesOhcm9z
+sn:: TcOpc3rDoXJvcw==
+mail: istvan.meszaros@aegis.example
+employeeNumber: E10025
+
+dn: uid=lena.schmidt,ou=people,dc=aegis,dc=example
+objectClass: inetOrgPerson
+uid: lena.schmidt
+cn: Lena Schmidt
+sn: Schmidt
+mail: lena.schmidt@aegis.example
+employeeNumber: E10026
+
+dn: uid=lena.wagner,ou=people,dc=aegis,dc=example
+objectClass: inetOrgPerson
+uid: lena.wagner
+cn: Lena Wagner
+sn: Wagner
+mail: lena.wagner@aegis.example
+employeeNumber: E10027
+
+dn: uid=eszter.kiss,ou=people,dc=aegis,dc=example
+objectClass: inetOrgPerson
+uid: eszter.kiss
+cn: Eszter Kiss
+sn: Kiss
+mail: eszter.kiss@aegis.example
+employeeNumber: E10028
+
+dn: uid=rafael.ferreira,ou=people,dc=aegis,dc=example
+objectClass: inetOrgPerson
+uid: rafael.ferreira
+cn: Rafael Ferreira
+sn: Ferreira
+mail: rafael.ferreira@aegis.example
+employeeNumber: E10029
+
+dn: uid=maximilian.becker,ou=people,dc=aegis,dc=example
+objectClass: inetOrgPerson
+uid: maximilian.becker
+cn: Maximilian Becker
+sn: Becker
+mail: maximilian.becker@aegis.example
+employeeNumber: E10030
+
+dn: uid=mia.wagner,ou=people,dc=aegis,dc=example
+objectClass: inetOrgPerson
+uid: mia.wagner
+cn: Mia Wagner
+sn: Wagner
+mail: mia.wagner@aegis.example
+employeeNumber: E10031
+
+dn: uid=beatriz.santos,ou=people,dc=aegis,dc=example
+objectClass: inetOrgPerson
+uid: beatriz.santos
+cn: Beatriz Santos
+sn: Santos
+mail: beatriz.santos@aegis.example
+employeeNumber: E10032
+
+dn: uid=ferenc.olah,ou=people,dc=aegis,dc=example
+objectClass: inetOrgPerson
+uid: ferenc.olah
+cn:: RmVyZW5jIE9sw6Fo
+sn:: T2zDoWg=
+mail: ferenc.olah@aegis.example
+employeeNumber: E10033
+
+dn: uid=sophie.huber,ou=people,dc=aegis,dc=example
+objectClass: inetOrgPerson
+uid: sophie.huber
+cn: Sophie Huber
+sn: Huber
+mail: sophie.huber@aegis.example
+employeeNumber: E10034
+
+dn: uid=eszter.simon,ou=people,dc=aegis,dc=example
+objectClass: inetOrgPerson
+uid: eszter.simon
+cn: Eszter Simon
+sn: Simon
+mail: eszter.simon@aegis.example
+employeeNumber: E10035
+
+dn: uid=nora.molnar,ou=people,dc=aegis,dc=example
+objectClass: inetOrgPerson
+uid: nora.molnar
+cn:: TsOzcmEgTW9sbsOhcg==
+sn:: TW9sbsOhcg==
+mail: nora.molnar@aegis.example
+employeeNumber: E10036
+
+dn: uid=ines.silva,ou=people,dc=aegis,dc=example
+objectClass: inetOrgPerson
+uid: ines.silva
+cn:: SW7DqnMgU2lsdmE=
+sn: Silva
+mail: ines.silva@aegis.example
+employeeNumber: E10037
+
+dn: uid=zsofia.szabo,ou=people,dc=aegis,dc=example
+objectClass: inetOrgPerson
+uid: zsofia.szabo
+cn:: WnPDs2ZpYSBTemFiw7M=
+sn:: U3phYsOz
+mail: zsofia.szabo@aegis.example
+employeeNumber: E10038
+
+dn: uid=marton.nemeth,ou=people,dc=aegis,dc=example
+objectClass: inetOrgPerson
+uid: marton.nemeth
+cn:: TcOhcnRvbiBOw6ltZXRo
+sn:: TsOpbWV0aA==
+mail: marton.nemeth@aegis.example
+employeeNumber: E10039
+
+dn: uid=gergo.takacs,ou=people,dc=aegis,dc=example
+objectClass: inetOrgPerson
+uid: gergo.takacs
+cn:: R2VyZ8WRIFRha8OhY3M=
+sn:: VGFrw6Fjcw==
+mail: gergo.takacs@aegis.example
+employeeNumber: E10040
+
+dn: uid=anna.fekete,ou=people,dc=aegis,dc=example
+objectClass: inetOrgPerson
+uid: anna.fekete
+cn: Anna Fekete
+sn: Fekete
+mail: anna.fekete@aegis.example
+employeeNumber: E10041
+
+dn: uid=marek.novak,ou=people,dc=aegis,dc=example
+objectClass: inetOrgPerson
+uid: marek.novak
+cn:: TWFyZWsgTm92w6Fr
+sn:: Tm92w6Fr
+mail: marek.novak@aegis.example
+employeeNumber: E10042
+
+dn: uid=eszter.farkas,ou=people,dc=aegis,dc=example
+objectClass: inetOrgPerson
+uid: eszter.farkas
+cn: Eszter Farkas
+sn: Farkas
+mail: eszter.farkas@aegis.example
+employeeNumber: E10043
+
+dn: uid=zsofia.olah,ou=people,dc=aegis,dc=example
+objectClass: inetOrgPerson
+uid: zsofia.olah
+cn:: WnPDs2ZpYSBPbMOhaA==
+sn:: T2zDoWg=
+mail: zsofia.olah@aegis.example
+employeeNumber: E10044
+
+dn: uid=rafael.silva,ou=people,dc=aegis,dc=example
+objectClass: inetOrgPerson
+uid: rafael.silva
+cn: Rafael Silva
+sn: Silva
+mail: rafael.silva@aegis.example
+employeeNumber: E10045
+
+dn: uid=peter.takacs,ou=people,dc=aegis,dc=example
+objectClass: inetOrgPerson
+uid: peter.takacs
+cn:: UMOpdGVyIFRha8OhY3M=
+sn:: VGFrw6Fjcw==
+mail: peter.takacs@aegis.example
+employeeNumber: E10046
+
+dn: uid=gabriella.horvath,ou=people,dc=aegis,dc=example
+objectClass: inetOrgPerson
+uid: gabriella.horvath
+cn:: R2FicmllbGxhIEhvcnbDoXRo
+sn:: SG9ydsOhdGg=
+mail: gabriella.horvath@aegis.example
+employeeNumber: E10047
+
+dn: uid=reka.horvath,ou=people,dc=aegis,dc=example
+objectClass: inetOrgPerson
+uid: reka.horvath
+cn:: UsOpa2EgSG9ydsOhdGg=
+sn:: SG9ydsOhdGg=
+mail: reka.horvath@aegis.example
+employeeNumber: E10048
+
+dn: uid=istvan.olah,ou=people,dc=aegis,dc=example
+objectClass: inetOrgPerson
+uid: istvan.olah
+cn:: SXN0dsOhbiBPbMOhaA==
+sn:: T2zDoWg=
+mail: istvan.olah@aegis.example
+employeeNumber: E10049
+
+dn: uid=sandor.simon,ou=people,dc=aegis,dc=example
+objectClass: inetOrgPerson
+uid: sandor.simon
+cn:: U8OhbmRvciBTaW1vbg==
+sn: Simon
+mail: sandor.simon@aegis.example
+employeeNumber: E10050
+
+dn: uid=tiago.santos,ou=people,dc=aegis,dc=example
+objectClass: inetOrgPerson
+uid: tiago.santos
+cn: Tiago Santos
+sn: Santos
+mail: tiago.santos@aegis.example
+employeeNumber: E10051
+
+dn: uid=andrei.ionescu,ou=people,dc=aegis,dc=example
+objectClass: inetOrgPerson
+uid: andrei.ionescu
+cn: Andrei Ionescu
+sn: Ionescu
+mail: andrei.ionescu@aegis.example
+employeeNumber: E10052
+
+dn: uid=reka.racz,ou=people,dc=aegis,dc=example
+objectClass: inetOrgPerson
+uid: reka.racz
+cn:: UsOpa2EgUsOhY3o=
+sn:: UsOhY3o=
+mail: reka.racz@aegis.example
+employeeNumber: E10053
+
+dn: uid=katalin.horvath,ou=people,dc=aegis,dc=example
+objectClass: inetOrgPerson
+uid: katalin.horvath
+cn:: S2F0YWxpbiBIb3J2w6F0aA==
+sn:: SG9ydsOhdGg=
+mail: katalin.horvath@aegis.example
+employeeNumber: E10054
+
+dn: uid=lukas.gruber,ou=people,dc=aegis,dc=example
+objectClass: inetOrgPerson
+uid: lukas.gruber
+cn: Lukas Gruber
+sn: Gruber
+mail: lukas.gruber@aegis.example
+employeeNumber: E10055
+
+dn: uid=nora.racz,ou=people,dc=aegis,dc=example
+objectClass: inetOrgPerson
+uid: nora.racz
+cn:: TsOzcmEgUsOhY3o=
+sn:: UsOhY3o=
+mail: nora.racz@aegis.example
+employeeNumber: E10056
+
+dn: uid=sandor.juhasz,ou=people,dc=aegis,dc=example
+objectClass: inetOrgPerson
+uid: sandor.juhasz
+cn:: U8OhbmRvciBKdWjDoXN6
+sn:: SnVow6Fzeg==
+mail: sandor.juhasz@aegis.example
+employeeNumber: E10057
+
+dn: uid=timea.toth,ou=people,dc=aegis,dc=example
+objectClass: inetOrgPerson
+uid: timea.toth
+cn:: VMOtbWVhIFTDs3Ro
+sn:: VMOzdGg=
+mail: timea.toth@aegis.example
+employeeNumber: E10058
+
+dn: uid=gabriella.toth,ou=people,dc=aegis,dc=example
+objectClass: inetOrgPerson
+uid: gabriella.toth
+cn:: R2FicmllbGxhIFTDs3Ro
+sn:: VMOzdGg=
+mail: gabriella.toth@aegis.example
+employeeNumber: E10059
+
+dn: uid=timea.racz,ou=people,dc=aegis,dc=example
+objectClass: inetOrgPerson
+uid: timea.racz
+cn:: VMOtbWVhIFLDoWN6
+sn:: UsOhY3o=
+mail: timea.racz@aegis.example
+employeeNumber: E10060
+
+dn: uid=lena.muller,ou=people,dc=aegis,dc=example
+objectClass: inetOrgPerson
+uid: lena.muller
+cn:: TGVuYSBNw7xsbGVy
+sn:: TcO8bGxlcg==
+mail: lena.muller@aegis.example
+employeeNumber: E10061
+
+dn: uid=arjun.sharma,ou=people,dc=aegis,dc=example
+objectClass: inetOrgPerson
+uid: arjun.sharma
+cn: Arjun Sharma
+sn: Sharma
+mail: arjun.sharma@aegis.example
+employeeNumber: E10062
+
+dn: uid=ferenc.molnar,ou=people,dc=aegis,dc=example
+objectClass: inetOrgPerson
+uid: ferenc.molnar
+cn:: RmVyZW5jIE1vbG7DoXI=
+sn:: TW9sbsOhcg==
+mail: ferenc.molnar@aegis.example
+employeeNumber: E10063
+
+dn: uid=timea.simon,ou=people,dc=aegis,dc=example
+objectClass: inetOrgPerson
+uid: timea.simon
+cn:: VMOtbWVhIFNpbW9u
+sn: Simon
+mail: timea.simon@aegis.example
+employeeNumber: E10064
+
+dn: uid=zsofia.papp,ou=people,dc=aegis,dc=example
+objectClass: inetOrgPerson
+uid: zsofia.papp
+cn:: WnPDs2ZpYSBQYXBw
+sn: Papp
+mail: zsofia.papp@aegis.example
+employeeNumber: E10065
+
+dn: uid=viktor.kiss,ou=people,dc=aegis,dc=example
+objectClass: inetOrgPerson
+uid: viktor.kiss
+cn: Viktor Kiss
+sn: Kiss
+mail: viktor.kiss@aegis.example
+employeeNumber: E10066
+
+dn: uid=rafael.santos,ou=people,dc=aegis,dc=example
+objectClass: inetOrgPerson
+uid: rafael.santos
+cn: Rafael Santos
+sn: Santos
+mail: rafael.santos@aegis.example
+employeeNumber: E10067
+
+dn: uid=marton.kovacs,ou=people,dc=aegis,dc=example
+objectClass: inetOrgPerson
+uid: marton.kovacs
+cn:: TcOhcnRvbiBLb3bDoWNz
+sn:: S292w6Fjcw==
+mail: marton.kovacs@partner.aegis.example
+employeeNumber: X10068
+
+dn: uid=hanna.horvath,ou=people,dc=aegis,dc=example
+objectClass: inetOrgPerson
+uid: hanna.horvath
+cn:: SGFubmEgSG9ydsOhdGg=
+sn:: SG9ydsOhdGg=
+mail: hanna.horvath@partner.aegis.example
+employeeNumber: X10069
+
+dn: uid=peter.fekete,ou=people,dc=aegis,dc=example
+objectClass: inetOrgPerson
+uid: peter.fekete
+cn:: UMOpdGVyIEZla2V0ZQ==
+sn: Fekete
+mail: peter.fekete@partner.aegis.example
+employeeNumber: X10070
+
+dn: uid=jonas.wagner,ou=people,dc=aegis,dc=example
+objectClass: inetOrgPerson
+uid: jonas.wagner
+cn: Jonas Wagner
+sn: Wagner
+mail: jonas.wagner@partner.aegis.example
+employeeNumber: X10071
+
+dn: cn=crm-admins,ou=groups,dc=aegis,dc=example
+objectClass: groupOfNames
+cn: crm-admins
+member: cn=admin,dc=aegis,dc=example
+
+dn: cn=crm-readers,ou=groups,dc=aegis,dc=example
+objectClass: groupOfNames
+cn: crm-readers
+member: uid=anna.olah,ou=people,dc=aegis,dc=example
+member: uid=sandor.papp,ou=people,dc=aegis,dc=example
+member: uid=ferenc.olah,ou=people,dc=aegis,dc=example
+member: uid=sophie.huber,ou=people,dc=aegis,dc=example
+member: uid=eszter.simon,ou=people,dc=aegis,dc=example
+member: uid=nora.molnar,ou=people,dc=aegis,dc=example
+member: uid=ines.silva,ou=people,dc=aegis,dc=example
+member: uid=zsofia.szabo,ou=people,dc=aegis,dc=example
+member: uid=marton.nemeth,ou=people,dc=aegis,dc=example
+member: uid=gergo.takacs,ou=people,dc=aegis,dc=example
+
+dn: cn=crm-sales,ou=groups,dc=aegis,dc=example
+objectClass: groupOfNames
+cn: crm-sales
+member: uid=gergo.kovacs,ou=people,dc=aegis,dc=example
+member: uid=eszter.kiss,ou=people,dc=aegis,dc=example
+member: uid=rafael.ferreira,ou=people,dc=aegis,dc=example
+member: uid=maximilian.becker,ou=people,dc=aegis,dc=example
+member: uid=mia.wagner,ou=people,dc=aegis,dc=example
+member: uid=beatriz.santos,ou=people,dc=aegis,dc=example
+
+dn: cn=dwh-analysts,ou=groups,dc=aegis,dc=example
+objectClass: groupOfNames
+cn: dwh-analysts
+member: uid=timea.farkas,ou=people,dc=aegis,dc=example
+member: uid=arjun.patel,ou=people,dc=aegis,dc=example
+member: uid=anna.olah,ou=people,dc=aegis,dc=example
+member: uid=istvan.meszaros,ou=people,dc=aegis,dc=example
+member: uid=lena.schmidt,ou=people,dc=aegis,dc=example
+member: uid=lena.wagner,ou=people,dc=aegis,dc=example
+member: uid=ferenc.olah,ou=people,dc=aegis,dc=example
+member: uid=sophie.huber,ou=people,dc=aegis,dc=example
+member: uid=eszter.simon,ou=people,dc=aegis,dc=example
+member: uid=nora.molnar,ou=people,dc=aegis,dc=example
+member: uid=ines.silva,ou=people,dc=aegis,dc=example
+
+dn: cn=dwh-engineers,ou=groups,dc=aegis,dc=example
+objectClass: groupOfNames
+cn: dwh-engineers
+member: uid=peter.olah,ou=people,dc=aegis,dc=example
+member: uid=nora.racz,ou=people,dc=aegis,dc=example
+member: uid=sandor.juhasz,ou=people,dc=aegis,dc=example
+member: uid=timea.toth,ou=people,dc=aegis,dc=example
+member: uid=peter.fekete,ou=people,dc=aegis,dc=example
+
+dn: cn=git-developers,ou=groups,dc=aegis,dc=example
+objectClass: groupOfNames
+cn: git-developers
+member: uid=priya.patel,ou=people,dc=aegis,dc=example
+member: uid=timea.papp,ou=people,dc=aegis,dc=example
+member: uid=ioana.popescu,ou=people,dc=aegis,dc=example
+member: uid=peter.olah,ou=people,dc=aegis,dc=example
+member: uid=anna.fekete,ou=people,dc=aegis,dc=example
+member: uid=marek.novak,ou=people,dc=aegis,dc=example
+member: uid=eszter.farkas,ou=people,dc=aegis,dc=example
+member: uid=zsofia.olah,ou=people,dc=aegis,dc=example
+member: uid=rafael.silva,ou=people,dc=aegis,dc=example
+member: uid=peter.takacs,ou=people,dc=aegis,dc=example
+member: uid=gabriella.horvath,ou=people,dc=aegis,dc=example
+member: uid=reka.horvath,ou=people,dc=aegis,dc=example
+member: uid=istvan.olah,ou=people,dc=aegis,dc=example
+member: uid=sandor.simon,ou=people,dc=aegis,dc=example
+member: uid=tiago.santos,ou=people,dc=aegis,dc=example
+member: uid=andrei.ionescu,ou=people,dc=aegis,dc=example
+member: uid=reka.racz,ou=people,dc=aegis,dc=example
+member: uid=katalin.horvath,ou=people,dc=aegis,dc=example
+member: uid=lukas.gruber,ou=people,dc=aegis,dc=example
+member: uid=nora.racz,ou=people,dc=aegis,dc=example
+member: uid=sandor.juhasz,ou=people,dc=aegis,dc=example
+member: uid=timea.toth,ou=people,dc=aegis,dc=example
+member: uid=marton.kovacs,ou=people,dc=aegis,dc=example
+member: uid=hanna.horvath,ou=people,dc=aegis,dc=example
+member: uid=peter.fekete,ou=people,dc=aegis,dc=example
+
+dn: cn=git-maintainers,ou=groups,dc=aegis,dc=example
+objectClass: groupOfNames
+cn: git-maintainers
+member: cn=admin,dc=aegis,dc=example
+
+dn: cn=git-owners,ou=groups,dc=aegis,dc=example
+objectClass: groupOfNames
+cn: git-owners
+member: cn=admin,dc=aegis,dc=example
+
+dn: cn=vpn-admins,ou=groups,dc=aegis,dc=example
+objectClass: groupOfNames
+cn: vpn-admins
+member: cn=admin,dc=aegis,dc=example
+
+dn: cn=vpn-users,ou=groups,dc=aegis,dc=example
+objectClass: groupOfNames
+cn: vpn-users
+member: uid=mia.gruber,ou=people,dc=aegis,dc=example
+member: uid=gabriella.toth,ou=people,dc=aegis,dc=example
+member: uid=timea.racz,ou=people,dc=aegis,dc=example
+member: uid=lena.muller,ou=people,dc=aegis,dc=example

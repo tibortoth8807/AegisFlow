@@ -1,0 +1,205 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<definitions xmlns="https://www.omg.org/spec/DMN/20191111/MODEL/" xmlns:dmndi="https://www.omg.org/spec/DMN/20191111/DMNDI/" xmlns:dc="http://www.omg.org/spec/DMN/20180521/DC/" xmlns:modeler="http://camunda.org/schema/modeler/1.0" id="Definitions_approvalRouting" name="Approval routing" namespace="http://camunda.org/schema/1.0/dmn" exporter="Camunda Modeler" exporterVersion="5.40.0" modeler:executionPlatform="Camunda Cloud" modeler:executionPlatformVersion="8.10.0">
+  <decision id="approval-routing" name="Approval routing">
+    <decisionTable id="DecisionTable_approvalRouting" hitPolicy="FIRST">
+      <input id="Input_requestedByManager" label="Requested by the manager">
+        <inputExpression id="InputExpression_requestedByManager" typeRef="boolean">
+          <text>requestedByManager</text>
+        </inputExpression>
+      </input>
+      <input id="Input_beneficiaryType" label="Beneficiary type">
+        <inputExpression id="InputExpression_beneficiaryType" typeRef="string">
+          <text>beneficiaryType</text>
+        </inputExpression>
+      </input>
+      <input id="Input_privileged" label="Privileged role">
+        <inputExpression id="InputExpression_privileged" typeRef="boolean">
+          <text>privileged</text>
+        </inputExpression>
+      </input>
+      <input id="Input_risk" label="Risk of the role">
+        <inputExpression id="InputExpression_risk" typeRef="string">
+          <text>risk</text>
+        </inputExpression>
+      </input>
+      <output id="Output_managerApproval" label="Manager approval" name="managerApproval" typeRef="boolean" />
+      <output id="Output_securityApproval" label="Security approval" name="securityApproval" typeRef="boolean" />
+      <output id="Output_validDays" label="Maximum validity (days)" name="validDays" typeRef="number" />
+      <rule id="Rule_1">
+        <description>Privileged roles: security officer always, at most 30 days</description>
+        <inputEntry id="Rule_1_in_requestedByManager">
+          <text>-</text>
+        </inputEntry>
+        <inputEntry id="Rule_1_in_beneficiaryType">
+          <text>-</text>
+        </inputEntry>
+        <inputEntry id="Rule_1_in_privileged">
+          <text>true</text>
+        </inputEntry>
+        <inputEntry id="Rule_1_in_risk">
+          <text>-</text>
+        </inputEntry>
+        <outputEntry id="Rule_1_out_managerApproval">
+          <text>not(requestedByManager)</text>
+        </outputEntry>
+        <outputEntry id="Rule_1_out_securityApproval">
+          <text>true</text>
+        </outputEntry>
+        <outputEntry id="Rule_1_out_validDays">
+          <text>30</text>
+        </outputEntry>
+      </rule>
+      <rule id="Rule_2">
+        <description>External people with high-risk access</description>
+        <inputEntry id="Rule_2_in_requestedByManager">
+          <text>-</text>
+        </inputEntry>
+        <inputEntry id="Rule_2_in_beneficiaryType">
+          <text>&quot;external&quot;</text>
+        </inputEntry>
+        <inputEntry id="Rule_2_in_privileged">
+          <text>-</text>
+        </inputEntry>
+        <inputEntry id="Rule_2_in_risk">
+          <text>&quot;high&quot;</text>
+        </inputEntry>
+        <outputEntry id="Rule_2_out_managerApproval">
+          <text>not(requestedByManager)</text>
+        </outputEntry>
+        <outputEntry id="Rule_2_out_securityApproval">
+          <text>true</text>
+        </outputEntry>
+        <outputEntry id="Rule_2_out_validDays">
+          <text>90</text>
+        </outputEntry>
+      </rule>
+      <rule id="Rule_3">
+        <description>External people: shorter validity</description>
+        <inputEntry id="Rule_3_in_requestedByManager">
+          <text>-</text>
+        </inputEntry>
+        <inputEntry id="Rule_3_in_beneficiaryType">
+          <text>&quot;external&quot;</text>
+        </inputEntry>
+        <inputEntry id="Rule_3_in_privileged">
+          <text>-</text>
+        </inputEntry>
+        <inputEntry id="Rule_3_in_risk">
+          <text>-</text>
+        </inputEntry>
+        <outputEntry id="Rule_3_out_managerApproval">
+          <text>not(requestedByManager)</text>
+        </outputEntry>
+        <outputEntry id="Rule_3_out_securityApproval">
+          <text>false</text>
+        </outputEntry>
+        <outputEntry id="Rule_3_out_validDays">
+          <text>180</text>
+        </outputEntry>
+      </rule>
+      <rule id="Rule_4">
+        <description>High risk: security review</description>
+        <inputEntry id="Rule_4_in_requestedByManager">
+          <text>-</text>
+        </inputEntry>
+        <inputEntry id="Rule_4_in_beneficiaryType">
+          <text>-</text>
+        </inputEntry>
+        <inputEntry id="Rule_4_in_privileged">
+          <text>-</text>
+        </inputEntry>
+        <inputEntry id="Rule_4_in_risk">
+          <text>&quot;high&quot;</text>
+        </inputEntry>
+        <outputEntry id="Rule_4_out_managerApproval">
+          <text>not(requestedByManager)</text>
+        </outputEntry>
+        <outputEntry id="Rule_4_out_securityApproval">
+          <text>true</text>
+        </outputEntry>
+        <outputEntry id="Rule_4_out_validDays">
+          <text>180</text>
+        </outputEntry>
+      </rule>
+      <rule id="Rule_5">
+        <description>Medium risk</description>
+        <inputEntry id="Rule_5_in_requestedByManager">
+          <text>-</text>
+        </inputEntry>
+        <inputEntry id="Rule_5_in_beneficiaryType">
+          <text>-</text>
+        </inputEntry>
+        <inputEntry id="Rule_5_in_privileged">
+          <text>-</text>
+        </inputEntry>
+        <inputEntry id="Rule_5_in_risk">
+          <text>&quot;medium&quot;</text>
+        </inputEntry>
+        <outputEntry id="Rule_5_out_managerApproval">
+          <text>not(requestedByManager)</text>
+        </outputEntry>
+        <outputEntry id="Rule_5_out_securityApproval">
+          <text>false</text>
+        </outputEntry>
+        <outputEntry id="Rule_5_out_validDays">
+          <text>365</text>
+        </outputEntry>
+      </rule>
+      <rule id="Rule_6">
+        <description>Low risk, asked by the manager: owner approval is enough</description>
+        <inputEntry id="Rule_6_in_requestedByManager">
+          <text>true</text>
+        </inputEntry>
+        <inputEntry id="Rule_6_in_beneficiaryType">
+          <text>-</text>
+        </inputEntry>
+        <inputEntry id="Rule_6_in_privileged">
+          <text>-</text>
+        </inputEntry>
+        <inputEntry id="Rule_6_in_risk">
+          <text>-</text>
+        </inputEntry>
+        <outputEntry id="Rule_6_out_managerApproval">
+          <text>false</text>
+        </outputEntry>
+        <outputEntry id="Rule_6_out_securityApproval">
+          <text>false</text>
+        </outputEntry>
+        <outputEntry id="Rule_6_out_validDays">
+          <text>365</text>
+        </outputEntry>
+      </rule>
+      <rule id="Rule_7">
+        <description>Everything else: manager and owner</description>
+        <inputEntry id="Rule_7_in_requestedByManager">
+          <text>-</text>
+        </inputEntry>
+        <inputEntry id="Rule_7_in_beneficiaryType">
+          <text>-</text>
+        </inputEntry>
+        <inputEntry id="Rule_7_in_privileged">
+          <text>-</text>
+        </inputEntry>
+        <inputEntry id="Rule_7_in_risk">
+          <text>-</text>
+        </inputEntry>
+        <outputEntry id="Rule_7_out_managerApproval">
+          <text>true</text>
+        </outputEntry>
+        <outputEntry id="Rule_7_out_securityApproval">
+          <text>false</text>
+        </outputEntry>
+        <outputEntry id="Rule_7_out_validDays">
+          <text>365</text>
+        </outputEntry>
+      </rule>
+    </decisionTable>
+  </decision>
+  <dmndi:DMNDI>
+    <dmndi:DMNDiagram>
+      <dmndi:DMNShape dmnElementRef="approval-routing">
+        <dc:Bounds height="80" width="180" x="160" y="100" />
+      </dmndi:DMNShape>
+    </dmndi:DMNDiagram>
+  </dmndi:DMNDI>
+</definitions>

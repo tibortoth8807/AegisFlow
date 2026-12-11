@@ -1,0 +1,47 @@
+{
+  "executionPlatform": "Camunda Cloud",
+  "executionPlatformVersion": "8.10.0",
+  "exporter": {
+    "name": "Camunda Modeler",
+    "version": "5.40.0"
+  },
+  "schemaVersion": 18,
+  "id": "approval-decision",
+  "type": "default",
+  "components": [
+    {
+      "type": "text",
+      "id": "Field_summary",
+      "text": "### {{beneficiaryName}} needs **{{role}}** in **{{appName}}**\n\n{{justification}}"
+    },
+    {
+      "type": "radio",
+      "id": "Field_decision",
+      "key": "decision",
+      "label": "Decision",
+      "validate": {
+        "required": true
+      },
+      "values": [
+        {
+          "label": "Approve",
+          "value": "approve"
+        },
+        {
+          "label": "Reject",
+          "value": "reject"
+        }
+      ]
+    },
+    {
+      "type": "textarea",
+      "id": "Field_comment",
+      "key": "comment",
+      "label": "Comment",
+      "description": "Required when rejecting",
+      "validate": {
+        "maxLength": 500
+      }
+    }
+  ]
+}

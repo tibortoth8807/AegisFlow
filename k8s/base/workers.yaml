@@ -1,0 +1,62 @@
+# The job workers scale on their own: more replicas = more jobs polled in parallel. Camunda hands each job to one
+# worker at a time, so replicas need no coordination. A slow job type can get its own deployment (Workers__Only__0).
+apiVersion: v1
+kind: Service
+metadata:
+  name: workers
+  labels: { app.kubernetes.io/name: aegisflow-workers }
+spec:
+  clusterIP: None # headless: Prometheus scrapes every replica
+  selector: { app.kubernetes.io/name: aegisflow-workers }
+  ports: [{ name: http, port: 8080, targetPort: http }]
+---
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: aegisflow-workers
+spec:
+  replicas: 2
+  selector: { matchLabels: { app.kubernetes.io/name: aegisflow-workers } }
+  template:
+    metadata:
+      labels: { app.kubernetes.io/name: aegisflow-workers }
+      annotations: { prometheus.io/scrape: "true", prometheus.io/port: "8080", prometheus.io/path: /metrics }
+    spec:
+      securityContext: { runAsNonRoot: true, seccompProfile: { type: RuntimeDefault } }
+      terminationGracePeriodSeconds: 30 # running jobs finish; unfinished ones time out and go to another replica
+      containers:
+        - name: workers
+          image: ghcr.io/tibortoth8807/aegisflow-workers:latest
+          ports: [{ name: http, containerPort: 8080 }]
+          envFrom:
+            - configMapRef: { name: aegisflow-config }
+            - secretRef: { name: aegisflow-secrets }
+          env:
+            - name: Workers__Name
+              valueFrom: { fieldRef: { fieldPath: metadata.name } }
+          readinessProbe: { httpGet: { path: /health/ready, port: http }, periodSeconds: 10 }
+          livenessProbe: { httpGet: { path: /health/live, port: http }, periodSeconds: 15, failureThreshold: 4 }
+          resources: { requests: { cpu: 100m, memory: 160Mi }, limits: { memory: 384Mi } }
+          securityContext: { allowPrivilegeEscalation: false, readOnlyRootFilesystem: true, capabilities: { drop: [ALL] } }
+          volumeMounts: [{ name: tmp, mountPath: /tmp }]
+      volumes: [{ name: tmp, emptyDir: {} }]
+---
+apiVersion: autoscaling/v2
+kind: HorizontalPodAutoscaler
+metadata:
+  name: aegisflow-workers
+spec:
+  scaleTargetRef: { apiVersion: apps/v1, kind: Deployment, name: aegisflow-workers }
+  minReplicas: 2
+  maxReplicas: 6
+  metrics:
+    - type: Resource
+      resource: { name: cpu, target: { type: Utilization, averageUtilization: 70 } }
+---
+apiVersion: policy/v1
+kind: PodDisruptionBudget
+metadata:
+  name: aegisflow-workers
+spec:
+  minAvailable: 1
+  selector: { matchLabels: { app.kubernetes.io/name: aegisflow-workers } }

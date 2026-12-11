@@ -1,0 +1,6 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <!-- The access domain: the company directory, the rules, the process contract (ids, job types, messages, variables). No dependencies. -->
+  <ItemGroup>
+    <InternalsVisibleTo Include="AegisFlow.UnitTests" />
+  </ItemGroup>
+</Project>

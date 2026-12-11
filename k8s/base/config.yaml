@@ -1,0 +1,22 @@
+# Settings shared by the API and the workers. Secrets are separate; in a real cluster they come from a vault
+# (External Secrets, Sealed Secrets) – this one is for a local cluster only.
+apiVersion: v1
+kind: ConfigMap
+metadata:
+  name: aegisflow-config
+data:
+  Camunda__RestAddress: http://camunda-zeebe-gateway:8080
+  Camunda__Auth: None
+  Database__Provider: Postgres
+  Ldap__Mode: InMemory
+  Mail__SmtpHost: ""
+  Logging__LogLevel__Default: Information
+---
+apiVersion: v1
+kind: Secret
+metadata:
+  name: aegisflow-secrets
+type: Opaque
+stringData:
+  ConnectionStrings__AegisFlow: Host=postgres;Database=aegisflow;Username=aegis;Password=change-me
+  POSTGRES_PASSWORD: change-me
